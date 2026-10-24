@@ -33,26 +33,7 @@ typedef struct {
 } options_t;
 
 static void print_usage(const char* prog) {
-    fprintf(
-        stderr,
-        "Usage: %s -t THREADS [-k K] [-w WINDOW] [-i FILE | -g ROWSxCOLS [-s SEED]]\n"
-        "          [-e FILE] [-d FILE] [-S] [-q] [-v]\n"
-        "Applies erosion and dilation K times to a matrix of real numbers.\n"
-        "  -t THREADS  max number of threads working at the same time (1..%zu)\n"
-        "  -k K        number of filter passes (default 1)\n"
-        "  -w WINDOW   odd side of the square window (default 3)\n"
-        "  -i FILE     read the matrix from FILE (default stdin): \"rows cols\" then values\n"
-        "  -g RxC      generate a random R x C matrix instead of reading one\n"
-        "  -s SEED     seed for -g (default 1)\n"
-        "  -e FILE     write the eroded matrix to FILE (default stdout)\n"
-        "  -d FILE     write the dilated matrix to FILE (default stdout)\n"
-        "  -S          static split: one band of rows per thread (default: rows are\n"
-        "              handed out to threads in small chunks as they finish)\n"
-        "  -q          do not print results that have no output file\n"
-        "  -v          print pid, used threads and filtering time to stderr\n",
-        prog,
-        kMaxThreads
-    );
+    fprintf(stderr, "input_error");
 }
 
 static int parse_size(const char* text, size_t* value, char** rest) {
