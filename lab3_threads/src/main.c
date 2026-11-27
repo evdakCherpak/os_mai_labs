@@ -10,7 +10,6 @@
 #include "matrix.h"
 #include "morph.h"
 
-// Коды завершения программы.
 enum {
     kExitUsage = 1,    // неверные ключи запуска
     kExitInput = 2,    // ошибка чтения или формата входной матрицы
@@ -247,7 +246,8 @@ static int filter(const options_t* options, const matrix_t* src, matrix_t* erode
     if (result == 0 && options->verbose) {
         fprintf(
             stderr,
-            "matrix=%zux%zu window=%zu iterations=%zu threads=%zu split=%s time_ms=%.3f\n",
+            "matrix=%zux%zu window=%zu iterations=%zu threads=%zu split=%s "
+            "time_ms=%.3f\n",
             src->rows,
             src->cols,
             options->morph.window,

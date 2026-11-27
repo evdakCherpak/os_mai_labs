@@ -1,0 +1,26 @@
+cc -std=c11 -Wall -Wextra -Wpedantic -O2 -D_POSIX_C_SOURCE=200809L -Isrc  -c -o master.o src/master.c
+cc -std=c11 -Wall -Wextra -Wpedantic -O2 -D_POSIX_C_SOURCE=200809L -Isrc  -c -o common.o src/common.c
+cc  -o master master.o common.o -pthread
+cc -std=c11 -Wall -Wextra -Wpedantic -O2 -D_POSIX_C_SOURCE=200809L -Isrc  -c -o slave.o src/slave.c
+cc  -o slave slave.o common.o -pthread
+python3 tests/test_mapping.py
+test_aliases_preserve_contents (__main__.MappingTests.test_aliases_preserve_contents) ... ok
+test_block_boundaries_and_long_line (__main__.MappingTests.test_block_boundaries_and_long_line) ... ok
+test_closed_stdin (__main__.MappingTests.test_closed_stdin) ... ok
+test_empty_and_binary_lines (__main__.MappingTests.test_empty_and_binary_lines) ... ok
+test_example (__main__.MappingTests.test_example) ... ok
+test_filename_spaces_and_crlf (__main__.MappingTests.test_filename_spaces_and_crlf) ... ok
+test_input_cannot_be_output (__main__.MappingTests.test_input_cannot_be_output) ... ok
+test_invalid_filenames (__main__.MappingTests.test_invalid_filenames) ... ok
+test_killed_child_does_not_block_parent (__main__.MappingTests.test_killed_child_does_not_block_parent) ... ok
+test_open_and_exec_errors (__main__.MappingTests.test_open_and_exec_errors) ... ok
+test_output_write_error (__main__.MappingTests.test_output_write_error) ... ok
+test_parallel_runs (__main__.MappingTests.test_parallel_runs) ... ok
+test_random_data (__main__.MappingTests.test_random_data) ... ok
+test_streaming_and_resource_cleanup (__main__.MappingTests.test_streaming_and_resource_cleanup) ... ok
+test_system_call_failures (__main__.MappingTests.test_system_call_failures) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 4.349s
+
+OK

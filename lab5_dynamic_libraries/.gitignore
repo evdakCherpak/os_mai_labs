@@ -1,0 +1,6 @@
+*.o
+*.so
+linking
+runtime
+__pycache__/
+tmp/

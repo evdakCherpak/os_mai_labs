@@ -1,0 +1,22 @@
+test_derivative_accuracy (__main__.LibrariesTests.test_derivative_accuracy) ... ok
+test_derivative_formulas (__main__.LibrariesTests.test_derivative_formulas) ... ok
+test_empty_input_and_whitespace (__main__.LibrariesTests.test_empty_input_and_whitespace) ... ok
+test_invalid_contract_arguments (__main__.LibrariesTests.test_invalid_contract_arguments) ... ok
+test_invalid_input_and_recovery (__main__.LibrariesTests.test_invalid_input_and_recovery) ... ok
+test_invalid_library_file_keeps_current (__main__.LibrariesTests.test_invalid_library_file_keeps_current) ... ok
+test_link_dependencies (__main__.LibrariesTests.test_link_dependencies) ... ok
+test_linking_commands (__main__.LibrariesTests.test_linking_commands) ... ok
+test_linking_rejects_switch (__main__.LibrariesTests.test_linking_rejects_switch) ... ok
+test_linking_runs_from_another_directory (__main__.LibrariesTests.test_linking_runs_from_another_directory) ... ok
+test_missing_contract_symbols_keep_current (__main__.LibrariesTests.test_missing_contract_symbols_keep_current) ... ok
+test_missing_initial_library (__main__.LibrariesTests.test_missing_initial_library) ... ok
+test_missing_next_library_keeps_current (__main__.LibrariesTests.test_missing_next_library_keeps_current) ... ok
+test_naive_near_integer_limit (__main__.LibrariesTests.test_naive_near_integer_limit) ... ok
+test_prime_intervals (__main__.LibrariesTests.test_prime_intervals) ... ok
+test_repeated_switching (__main__.LibrariesTests.test_repeated_switching) ... ok
+test_sieve_large_interval (__main__.LibrariesTests.test_sieve_large_interval) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.590s
+
+OK

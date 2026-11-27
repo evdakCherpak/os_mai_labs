@@ -1,0 +1,510 @@
+\documentclass[12pt,a4paper]{article}
+
+\makeatletter
+\input{log-style}
+\makeatother
+
+% Style for terminal output and strace logs: no C highlighting, no numbers.
+\lstdefinestyle{console}{
+  language={},
+  numbers=none,
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  basicstyle=\footnotesize\ttfamily,
+  identifierstyle=\color{black},
+}
+
+% listings cannot read multibyte UTF-8: listingsutf8 recodes the source files
+% (Cyrillic comments) to KOI8-R on the fly.
+\usepackage{listingsutf8}
+\lstset{inputencoding=utf8/koi8-r}
+
+\hypersetup{hidelinks,pageanchor=false}
+\usepackage{needspace}
+
+% Monospaced identifiers cannot be hyphenated; let TeX stretch the spaces
+% instead of pushing them into the margin.
+\setlength{\emergencystretch}{3em}
+
+% Every line number of a source listing becomes a link target "<file>.<line>".
+\newcommand{\lstlinetarget}[1]{\raisebox{\baselineskip}[0pt][0pt]{\hypertarget{\lstname.#1}{}}#1}
+\lstset{numberstyle=\footnotesize\lstlinetarget}
+
+% Code references: \deffn{key}{file}{line} declares where a definition starts,
+% \fn{key} prints the key as a link, \coderef{key}{text} prints custom text.
+% The line numbers below must match the sources in ../src.
+\newcommand{\deffn}[3]{\expandafter\def\csname cref@#1\endcsname{#2.#3}}
+\newcommand{\coderef}[2]{%
+  \ifcsname cref@#1\endcsname
+    \hyperlink{\csname cref@#1\endcsname}{\textcolor{blue}{\texttt{#2}}}%
+  \else
+    \errmessage{Unknown code reference: #1}%
+  \fi}
+\newcommand{\fn}[1]{\coderef{#1}{\detokenize{#1}}}
+
+\deffn{master.c}{master.c}{1}
+\deffn{slave.c}{slave.c}{1}
+\deffn{common.h}{common.h}{1}
+\deffn{common.c}{common.c}{1}
+\deffn{Makefile}{Makefile}{1}
+\deffn{check_std_fds}{master.c}{42}
+\deffn{close_fd}{master.c}{56}
+\deffn{build_slave_path}{master.c}{68}
+\deffn{read_filename}{master.c}{87}
+\deffn{open_output_file}{master.c}{126}
+\deffn{is_same_regular_file}{master.c}{138}
+\deffn{spawn_slave}{master.c}{148}
+\deffn{wait_child}{master.c}{167}
+\deffn{wait_free_slot}{master.c}{202}
+\deffn{send_block}{master.c}{230}
+\deffn{prepare_output}{master.c}{247}
+\deffn{start_children}{master.c}{260}
+\deffn{forward_lines}{master.c}{320}
+\deffn{finish_children}{master.c}{364}
+\deffn{is_vowel}{slave.c}{8}
+\deffn{filter_blocks}{slave.c}{12}
+\deffn{channel_init}{common.c}{13}
+\deffn{map_channel}{common.c}{22}
+\deffn{channel_create}{common.c}{31}
+\deffn{channel_open}{common.c}{78}
+\deffn{close_semaphore}{common.c}{105}
+\deffn{channel_close}{common.c}{122}
+\deffn{wait_semaphore}{common.c}{154}
+\deffn{read_retry}{common.c}{162}
+\deffn{write_all}{common.c}{170}
+
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+    \includegraphics[width=\textwidth]{mai_header.jpg}
+
+    \vspace{1cm}
+    Министерство науки и высшего образования Российской Федерации\\
+    Федеральное государственное бюджетное образовательное учреждение высшего образования\\
+    \textbf{Московский авиационный институт}\\
+    (Национальный исследовательский университет)
+
+    \vspace{1.5cm}
+    Институт № 8 \enquote{Компьютерные науки и прикладная математика}\\
+    Кафедра 806
+
+    \vspace{2cm}
+    {\large\textbf{Отчёт по лабораторной работе №4}}\\[0.3cm]
+    {\textbf{Дисциплина}}: \enquote{Операционные системы и архитектура компьютера}\\[0.3cm]
+    {\textbf{Тема}}: \enquote{Файловые системы и отображаемые файлы}\\[0.3cm]
+    {\textbf{Вариант}}: 18
+\end{center}
+
+\vspace{2cm}
+\begin{flushright}
+    {\textbf{Выполнил:}}\\
+    студент группы М8О-206БВ-25\\
+    Ширанков М.С.\\
+
+    {\textbf{Проверил:}}\\
+    Ассистент Центра ТОП-ИТ\\
+    Ефимов Д.А.
+\end{flushright}
+
+\vfill
+\begin{center}
+    Москва 2026
+\end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Цель работы}
+Приобрести практические навыки обмена данными между процессами ОС семейства
+UNIX посредством отображаемых файлов. Освоить создание временного файла,
+изменение его размера, совместное отображение в память, синхронизацию
+доступа и освобождение ресурсов при штатном завершении и ошибках.
+
+\section{Задание}
+Составить и отладить программу на языке Си, в которой родительский процесс
+создаёт дочерние процессы для решения задачи лабораторной работы №2.
+Обмен данными между процессами выполнить с помощью технологии
+\enquote{File mapping}. Обрабатывать ошибки используемых системных вызовов.
+
+\textbf{Вариант 18.} Первой строкой пользователь вводит имя выходного файла
+для \texttt{child1}, второй строкой "--- имя файла для \texttt{child2}.
+Далее родитель принимает строки произвольной длины и распределяет их
+поочерёдно: нечётные строки передаются первому ребёнку, чётные "--- второму.
+Каждый ребёнок удаляет из своих строк гласные \texttt{aeiouAEIOU} и записывает
+результат в стандартный вывод, перенаправленный в соответствующий файл.
+Родитель и дети представлены разными программами.
+
+\section{Ход работы}
+\subsection{Анализ исходной реализации}
+В лабораторной работе №2 задача реализована программами \texttt{master}
+и \texttt{slave}. Родитель читает вход блоками по 4096 байт, определяет
+границы строк через \texttt{memchr} и пересылает фрагменты по двум
+неименованным каналам. Дети удаляют латинские гласные и пишут результат
+в \texttt{stdout}. Наличие последнего перевода строки не обязательно.
+
+\needspace{19\baselineskip}
+\subsection{Структура программы и запуск}
+Решение состоит из двух программ и общего модуля. Полные исходные тексты
+приведены в приложении~А:
+\begin{itemize}
+    \item \fn{master.c} "--- чтение имён файлов, подготовка ресурсов,
+          запуск детей, распределение строк и контроль завершения;
+    \item \fn{slave.c} "--- открытие отображения и семафоров,
+          удаление гласных и запись в стандартный вывод;
+    \item \fn{common.h}, \fn{common.c} "--- структура отображаемого блока,
+          управление отображением и семафорами, функции ввода-вывода;
+    \item \fn{Makefile} "--- сборка двух программ, запуск тестов и сборка отчёта.
+\end{itemize}
+
+\begin{lstlisting}[style=console]
+make
+./master
+make test
+make report
+\end{lstlisting}
+Для тестов требуется Python 3, для отчёта "--- \texttt{latexmk} и
+\texttt{pdflatex} с пакетами из \texttt{log-style.tex}.
+Флаг \texttt{-pthread} используется при линковке с поддержкой POSIX;
+программа не создаёт потоков. В нормальном запуске работают три процесса:
+один \texttt{master} и два экземпляра \texttt{slave}.
+
+\subsection{Подготовка выходных файлов}
+\fn{check_std_fds} проверяет дескрипторы 0, 1 и 2 через \texttt{fcntl}.
+Это исключает ситуацию, когда новый файловый дескриптор занимает место
+закрытого стандартного потока и нарушает последующее перенаправление.
+Имена выходных файлов читает \fn{read_filename}: по одному байту, чтобы
+не забрать часть полезного ввода вместе с именем. Пустое имя, встроенный
+нулевой байт и слишком длинное имя отклоняются. Завершающий
+\texttt{\textbackslash r} в именах с окончанием CRLF отбрасывается.
+
+\fn{open_output_file} открывает файлы с флагами
+\texttt{O\_WRONLY | O\_CREAT | O\_CLOEXEC}, первоначально без усечения.
+\fn{is_same_regular_file} сравнивает устройство и inode: совпадение двух
+выходов, в том числе через жёсткие и символические ссылки, запрещено.
+Также запрещено использовать обычный файл стандартного ввода как выход.
+Лишь после этих проверок \fn{prepare_output} усекает обычные файлы
+через \texttt{ftruncate}. Таким образом, конфликт имён обнаруживается
+до потери прежнего содержимого. При последующих ошибках запись
+не откатывается: выход может содержать уже обработанную часть данных.
+
+\subsection{Файловое отображение}
+Для каждого ребёнка \fn{channel_create} вызывает \texttt{mkstemp} с шаблоном
+\texttt{.lab4-map-XXXXXX} в текущем рабочем каталоге. Каталог должен быть
+доступен для записи. Временный файл создаётся с правами 0600; имя сразу
+удаляется через \texttt{unlink}, но открытый файл продолжает существовать.
+Затем \texttt{ftruncate} задаёт размер \texttt{sizeof(mapped\_data\_t)},
+а \fn{map_channel} выполняет:
+\begin{lstlisting}[numbers=none]
+mmap(NULL, sizeof(mapped_data_t), PROT_READ | PROT_WRITE,
+     MAP_SHARED, channel->fd, 0);
+\end{lstlisting}
+Отображается настоящий файл, а не анонимная область памяти.
+В программе отсутствуют \texttt{pipe} и \texttt{MAP\_ANONYMOUS}.
+
+Общая область содержит:
+\begin{lstlisting}[numbers=none]
+typedef struct {
+    size_t len;
+    int done;
+    char buf[kBlockSize];
+} mapped_data_t;
+\end{lstlisting}
+\texttt{len} задаёт число полезных байтов, \texttt{done} служит признаком
+конца данных, \texttt{buf} хранит до 4096 байт. Длина передаётся отдельно,
+поэтому встроенный нулевой байт не завершает данные.
+На используемой платформе размер структуры равен 4112 байтам с учётом
+выравнивания; два файла занимают логически 8224 байта. ОС округляет
+отображения до границ страниц. Память и размер временных файлов
+не зависят от длины входной строки или общего объёма ввода.
+
+\subsection{Запуск отдельной дочерней программы}
+\fn{spawn_slave} создаёт ребёнка через \texttt{fork}. В ребёнке
+\texttt{dup2} устанавливает дескриптор временного файла на место
+\texttt{STDIN\_FILENO}, а выходной файл "--- на место
+\texttt{STDOUT\_FILENO}. Затем \texttt{execv} запускает программу
+\texttt{slave}, расположенную рядом с \texttt{master}. Имена двух
+семафоров передаются аргументами запуска.
+
+\begin{lstlisting}[style=console]
+master -> fork -> dup2(map_fd, 0), dup2(output_fd, 1)
+               -> execv(slave, ready_name, free_name)
+slave  -> fstat(0) -> mmap(0, MAP_SHARED) -> sem_open(...)
+\end{lstlisting}
+Здесь \texttt{stdin} ребёнка обозначает дескриптор отображаемого файла,
+а не поток байтов для \texttt{read}. Унаследованное от родителя отображение
+не переживает \texttt{execv}; поэтому \fn{channel_open} проверяет тип
+и размер файла через \texttt{fstat} и создаёт новое отображение того же
+файла. Именно \texttt{MAP\_SHARED} связывает оба отображения.
+
+Оригинальные дескрипторы имеют \texttt{FD\_CLOEXEC} и закрываются при
+\texttt{execv}; копии 0 и 1, созданные через \texttt{dup2}, сохраняются.
+Родитель после запуска закрывает свои дескрипторы отображаемого и выходного
+файлов, но продолжает пользоваться отображением. При ошибке
+\texttt{dup2} или \texttt{execv} ребёнок завершает работу через
+\texttt{\_exit}, не сбрасывая унаследованные буферы \texttt{stdio}.
+
+\subsection{Синхронизация доступа}
+Каждому отображению соответствуют два именованных POSIX-семафора:
+\texttt{ready}, начальное значение 0, и \texttt{free\_slot}, начальное
+значение 1. Они создаются с \texttt{O\_CREAT | O\_EXCL} и правами 0600.
+Имена содержат PID родителя и случайный суффикс временного файла.
+Дочерняя программа открывает существующие семафоры после \texttt{execv}.
+Именованные семафоры поддерживаются в том числе в macOS, где
+неименованные семафоры \texttt{sem\_init} не подходят для этой реализации.
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.12\textwidth}|>{\raggedright\arraybackslash}p{0.37\textwidth}|>{\raggedright\arraybackslash}p{0.39\textwidth}|}
+\hline
+\rowcolor{lightgray}\textbf{Шаг} & \textbf{Родитель} & \textbf{Ребёнок} \\
+\hline\endhead
+1 & Ожидает свободный слот & Ожидает \texttt{ready} \\
+\hline
+2 & Записывает байты, \texttt{len}, \texttt{done} & Не читает слот \\
+\hline
+3 & Вызывает \texttt{sem\_post(ready)} & Получает разрешение на чтение \\
+\hline
+4 & Ожидает освобождение слота & Копирует блок в локальный буфер \\
+\hline
+5 & Может передавать следующий блок & Вызывает \texttt{sem\_post(free\_slot)} \\
+\hline
+6 & Читает и распределяет ввод & Удаляет гласные и пишет локальный блок \\
+\hline
+\end{longtable}
+
+Родитель не перезаписывает слот до копирования ребёнком. Ребёнок
+обрабатывает локальную копию, поэтому заполнение следующего блока
+может идти одновременно с фильтрацией предыдущего. Обмен данными
+выполняется только через отображённый файл; семафоры передают разрешения
+на доступ и задают порядок видимости записей.
+
+\fn{wait_free_slot} использует \texttt{sem\_trywait} и проверяет ребёнка
+через \texttt{waitpid(..., WNOHANG)}. Если слот занят, выполняется
+\texttt{nanosleep} длительностью 1 мс. Благодаря этому гибель ребёнка
+обнаруживается при ожидании слота и не оставляет родителя навсегда
+заблокированным в \texttt{sem\_wait}. Такой способ переносим на macOS
+и Linux, но короткое периодическое ожидание ограничивает скорость
+обмена на небольших блоках. Дети ожидают данные блокирующим
+\texttt{sem\_wait} без активного опроса.
+
+\texttt{msync} не используется: сохранять временный файл для последующего
+чтения с диска не требуется. Совместный доступ обеспечивают
+\texttt{MAP\_SHARED} и синхронизация семафорами.
+
+\subsection{Распределение и обработка строк}
+\fn{forward_lines} сохраняет алгоритм лабораторной работы №2.
+Родитель читает \texttt{stdin} блоками по 4096 байт через \fn{read_retry}.
+\texttt{memchr} находит очередной символ \texttt{\textbackslash n};
+фрагмент до него включительно передаётся текущему ребёнку через
+\fn{send_block}, затем получатель меняется. Если перевода строки в блоке
+нет, остаток отправляется тому же ребёнку, и следующий блок продолжает
+эту строку.
+
+\begin{lstlisting}[style=console]
+input blocks: "abc\nde" | "f\nghi\n"
+child1:       "abc\n"     "ghi\n"
+child2:       "de"        "f\n"
+\end{lstlisting}
+Пустая строка также меняет получателя. Последний фрагмент без
+\texttt{\textbackslash n} сохраняется без добавления перевода строки.
+Полная строка нигде не накапливается.
+
+\fn{filter_blocks} получает блок, проверяет его длину и признак конца,
+копирует байты в локальный буфер и освобождает слот. \fn{is_vowel}
+распознаёт только символы \texttt{aeiouAEIOU}, как в работе №2.
+Остальные байты, включая кириллицу, нулевые байты и переводы строк,
+сохраняются. \fn{write_all} учитывает частичную запись и повторяет
+\texttt{write} после \texttt{EINTR}.
+
+\subsection{Завершение и обработка ошибок}
+При достижении EOF родитель передаёт каждому активному ребёнку блок
+с \texttt{len=0} и \texttt{done=1}. Отправка проходит через тот же семафор,
+поэтому предыдущие данные не затираются. Ребёнок последовательно
+обрабатывает все полученные блоки и завершает работу после признака конца.
+
+\fn{finish_children} ожидает детей через \fn{wait_child}, проверяя
+\texttt{WIFEXITED}, \texttt{WEXITSTATUS} и \texttt{WIFSIGNALED}.
+При ошибке подготовки или чтения ввода уже запущенные дети получают
+\texttt{SIGTERM}, после чего родитель всё равно выполняет \texttt{waitpid}.
+При отказе одного получателя его последующие строки отбрасываются,
+а работающий ребёнок продолжает получать строки своей чётности.
+Успешный код возврата после такого сбоя не выдаётся.
+
+\fn{channel_close} снимает отображение через \texttt{munmap}, закрывает
+дескриптор, закрывает семафоры через \texttt{sem\_close}; родитель также
+удаляет их имена через \texttt{sem\_unlink}. Удаление выполняется после
+ожидания детей, чтобы они успели открыть имена после \texttt{execv}.
+ОС освобождает безымянный временный файл после закрытия последних
+дескрипторов и отображений. Функция очистки пригодна и для частично
+созданного канала. Очистка выполняется при обрабатываемых программой
+ошибках; принудительное уничтожение самого родителя через
+\texttt{SIGKILL} не позволяет выполнить его код очистки семафоров.
+
+Код возврата родителя является битовой маской, как в работе №2:
+\begin{center}
+\begin{tabular}{|c|l|}
+\hline
+\rowcolor{lightgray}\textbf{Бит} & \textbf{Значение} \\
+\hline
+\texttt{0x01} & Ошибка ввода или недопустимое имя файла \\
+\hline
+\texttt{0x02} & Ошибка подготовки или освобождения ресурсов \\
+\hline
+\texttt{0x04}, \texttt{0x08} & Ошибка передачи первому или второму ребёнку \\
+\hline
+\texttt{0x10}, \texttt{0x20} & Ошибка завершения первого или второго ребёнка \\
+\hline
+\end{tabular}
+\end{center}
+Нулевой код означает успех, несколько ошибок могут сочетаться.
+Коды \texttt{slave}: 1 "--- повреждённый блок; 2 "--- ошибка записи;
+3 "--- ошибка отображения или его очистки; 4 "--- ошибка синхронизации.
+Коды 126 и 127 используются для ошибок подготовки запуска и \texttt{execv}.
+
+\section{Используемые системные вызовы}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.27\textwidth}|>{\raggedright\arraybackslash}p{0.61\textwidth}|}
+\hline
+\rowcolor{lightgray}\textbf{Вызов} & \textbf{Назначение} \\
+\hline\endhead
+\texttt{open}, \texttt{fstat}, \texttt{ftruncate} & Открытие и проверка выходов, задание размера файлов. \\
+\hline
+\texttt{mkstemp}, \texttt{unlink} & Создание временного файла и удаление его имени. \\
+\hline
+\texttt{mmap}, \texttt{munmap} & Создание и снятие совместного файлового отображения. \\
+\hline
+\texttt{fcntl}, \texttt{close} & Проверка стандартных дескрипторов, установка \texttt{FD\_CLOEXEC}, закрытие файлов. \\
+\hline
+\texttt{fork}, \texttt{execv}, \texttt{dup2} & Создание ребёнка, запуск \texttt{slave}, передача дескрипторов. \\
+\hline
+\texttt{sem\_open}, \texttt{sem\_close}, \texttt{sem\_unlink} & Управление именованными POSIX-семафорами. \\
+\hline
+\texttt{sem\_wait}, \texttt{sem\_trywait}, \texttt{sem\_post} & Синхронизация доступа к одному слоту. \\
+\hline
+\texttt{waitpid}, \texttt{kill}, \texttt{\_exit} & Контроль завершения и остановка детей при ошибках. \\
+\hline
+\texttt{read}, \texttt{write}, \texttt{nanosleep} & Чтение ввода, запись результата, короткое ожидание слота. \\
+\hline
+\end{longtable}
+
+\needspace{30\baselineskip}
+\section{Проверка работы}
+\subsection{Контрольный пример}
+Входной файл содержит два имени выхода, затем четыре строки. Последняя
+строка не заканчивается символом перевода строки:
+\begin{lstlisting}[style=console]
+$ cat input.txt
+first
+second
+Hello World!
+Beautiful day
+AEIOUxyz
+last line
+$ ./master < input.txt
+$ cat first
+Hll Wrld!
+xyz
+$ cat second
+Btfl dy
+lst ln
+\end{lstlisting}
+В \texttt{first} попали строки 1 и 3, в \texttt{second} "--- строки 2 и 4.
+Из всех строк удалены латинские гласные. В последней строке результата
+перевод строки отсутствует. Проверка \texttt{test\_example} дополнительно
+сравнивает точные последовательности байтов обоих файлов.
+
+\subsection{Автоматические проверки}
+Проверки выполняются командой \texttt{make test}. Исходный текст:
+\path{tests/test_mapping.py}. Эталон на Python независимо разбивает
+вход по байту \texttt{\textbackslash n}, выбирает строки по чётности
+и удаляет заданные гласные. Выполнены 15 групп проверок:
+\begin{enumerate}
+    \item Контрольный пример с явно заданными ожидаемыми результатами.
+    \item Пустой ввод, пустые строки, только гласные, кириллица и бинарные байты.
+    \item Длины 4095, 4096, 4097, 8191, 8192, 8193 и 1\,048\,593 байта.
+    \item Двадцать воспроизводимых случайных наборов данных.
+    \item Пробелы в именах, CRLF в именах и в полезном вводе.
+    \item Пустые, слишком длинные имена и встроенный нулевой байт.
+    \item Совпадающие имена выходов, жёсткие и символические ссылки:
+          прежнее содержимое сохраняется.
+    \item Совпадение выхода с обычным файлом стандартного ввода.
+    \item Ошибка открытия выхода и отсутствие исполняемого файла \texttt{slave}.
+    \item Ошибки записи обоих детей: лимит \texttt{RLIMIT\_FSIZE} равен 8192 байтам.
+    \item Запуск с закрытым стандартным вводом.
+    \item Получение результатов до закрытия ввода родителя;
+          ожидание детей и удаление имён семафоров после EOF.
+    \item Уничтожение одного ребёнка сигналом \texttt{SIGKILL}:
+          родитель завершается с ошибкой, второй ребёнок сохраняет свою чётность.
+    \item Отказы системных вызовов и повтор ожидания после \texttt{EINTR}.
+    \item Четыре одновременных независимых запуска без пересечения ресурсов.
+\end{enumerate}
+В аварийных проверках PID и имена семафоров сохраняются небольшой
+тестовой оболочкой, которая затем выполняет \texttt{exec} настоящего
+\texttt{slave}. Поэтому PID не меняется, а программа не требует
+использования \texttt{ps} в ограниченной среде. После завершения проверяется
+отсутствие живых дочерних PID и недоступность удалённых семафоров по имени.
+
+\texttt{tests/faults.c} подключается только к отдельной тестовой сборке
+\texttt{master}. Воспроизведены 15 точек отказа: первый и второй
+\texttt{mkstemp}, четыре вызова \texttt{ftruncate}, два \texttt{mmap},
+четыре \texttt{sem\_open}, первый и второй \texttt{fork}, а также
+\texttt{EINTR} при первом \texttt{waitpid}. После каждой проверки
+контролируется удаление созданных семафоров и отсутствие имён временных
+файлов. Рабочие исполняемые файлы этих подмен не содержат.
+
+Проверка проведена в macOS на архитектуре arm64. Сборка с флагами
+\texttt{-std=c11 -Wall -Wextra -Wpedantic -O2} проходит без предупреждений.
+Результат: все 15 групп пройдены. Журнал запуска сохранён в
+\texttt{tests/results.txt}. Содержимое файлов работы №2 дополнительно
+сверено по SHA-256 до и после изменений: оно не изменилось.
+
+\section{Итог работы}
+Реализована задача варианта 18 лабораторной работы №2 с передачей строк
+через отображаемые файлы. Сохранены две отдельные программы, два дочерних
+процесса, распределение строк по чётности и удаление латинских гласных.
+Обмен выполняется через \texttt{MAP\_SHARED}, доступ к каждому слоту
+синхронизируется именованными семафорами. Строки обрабатываются частями
+с постоянным расходом памяти и места во временных файлах. Проверены
+штатная работа, граничные случаи, ошибки системных вызовов, завершение
+детей и освобождение ресурсов.
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{section}{Приложение А. Исходный код программы}
+\begin{center}
+    {\large\bfseries ПРИЛОЖЕНИЕ А}\\[0.2cm]
+    {\bfseries Исходный код программы}
+\end{center}
+
+\needspace{8\baselineskip}
+\phantomsection
+\addcontentsline{toc}{subsection}{А.1. master.c}
+\subsection*{А.1. master.c}
+\lstinputlisting[name=master.c]{../src/master.c}
+
+\needspace{8\baselineskip}
+\phantomsection
+\addcontentsline{toc}{subsection}{А.2. slave.c}
+\subsection*{А.2. slave.c}
+\lstinputlisting[name=slave.c]{../src/slave.c}
+
+\needspace{8\baselineskip}
+\phantomsection
+\addcontentsline{toc}{subsection}{А.3. common.h}
+\subsection*{А.3. common.h}
+\lstinputlisting[name=common.h]{../src/common.h}
+
+\needspace{8\baselineskip}
+\phantomsection
+\addcontentsline{toc}{subsection}{А.4. common.c}
+\subsection*{А.4. common.c}
+\lstinputlisting[name=common.c]{../src/common.c}
+
+\needspace{36\baselineskip}
+\phantomsection
+\addcontentsline{toc}{subsection}{А.5. Makefile}
+\subsection*{А.5. Makefile}
+\lstinputlisting[name=Makefile,language=make,escapechar={}]{../Makefile}
+
+\end{document}

@@ -1,0 +1,5 @@
+master
+slave
+*.o
+.lab4-map-*
+report/latex_build/

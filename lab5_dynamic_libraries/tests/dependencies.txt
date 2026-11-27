@@ -1,0 +1,5 @@
+linking:
+	@rpath/libimplementation1.so (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1345.120.2)
+runtime:
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1345.120.2)
