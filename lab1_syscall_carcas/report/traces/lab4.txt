@@ -1,0 +1,211 @@
+936   execve("./master", ["./master"], 0xffffdd11dcd8 /* 5 vars */) = 0
+936   mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xffffa66ff000
+936   faccessat(AT_FDCWD, "/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory)
+936   openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+936   newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=9335, ...}, AT_EMPTY_PATH) = 0
+936   mmap(NULL, 9335, PROT_READ, MAP_PRIVATE, 3, 0) = 0xffffa66fc000
+936   openat(AT_FDCWD, "/lib/aarch64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+936   newfstatat(3, "", {st_mode=S_IFREG|0755, st_size=1651408, ...}, AT_EMPTY_PATH) = 0
+936   mmap(NULL, 1826912, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xffffa6508000
+936   mmap(0xffffa6510000, 1761376, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0) = 0xffffa6510000
+936   munmap(0xffffa6508000, 32768)     = 0
+936   munmap(0xffffa66bf000, 28768)     = 0
+936   mmap(0xffffa66ac000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x18c000) = 0xffffa66ac000
+936   mmap(0xffffa66b2000, 49248, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0xffffa66b2000
+936   munmap(0xffffa66fc000, 9335)      = 0
+936   openat(AT_FDCWD, "odd.txt", O_WRONLY|O_CREAT|O_CLOEXEC, 0644) = 3
+936   openat(AT_FDCWD, "even.txt", O_WRONLY|O_CREAT|O_CLOEXEC, 0644) = 4
+936   newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=0, ...}, AT_EMPTY_PATH) = 0
+936   newfstatat(4, "", {st_mode=S_IFREG|0644, st_size=0, ...}, AT_EMPTY_PATH) = 0
+936   newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=0, ...}, AT_EMPTY_PATH) = 0
+936   newfstatat(0, "", {st_mode=S_IFREG|0644, st_size=47, ...}, AT_EMPTY_PATH) = 0
+936   newfstatat(4, "", {st_mode=S_IFREG|0644, st_size=0, ...}, AT_EMPTY_PATH) = 0
+936   newfstatat(0, "", {st_mode=S_IFREG|0644, st_size=47, ...}, AT_EMPTY_PATH) = 0
+936   newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=0, ...}, AT_EMPTY_PATH) = 0
+936   ftruncate(3, 0)                   = 0
+936   openat(AT_FDCWD, ".lab4-map-04zD1H", O_RDWR|O_CREAT|O_EXCL, 0600) = 5
+936   unlinkat(AT_FDCWD, ".lab4-map-04zD1H", 0) = 0
+936   ftruncate(5, 4112)                = 0
+936   mmap(NULL, 4112, PROT_READ|PROT_WRITE, MAP_SHARED, 5, 0) = 0xffffa66fd000
+936   newfstatat(AT_FDCWD, "/dev/shm/sem.MCRJi8", 0xfffff6bd1e28, AT_SYMLINK_NOFOLLOW) = -1 ENOENT (No such file or directory)
+936   openat(AT_FDCWD, "/dev/shm/sem.MCRJi8", O_RDWR|O_CREAT|O_EXCL, 0600) = 6
+936   write(6, "\0\0\0\0\0\0\0\0\200\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 32) = 32
+936   mmap(NULL, 32, PROT_READ|PROT_WRITE, MAP_SHARED, 6, 0) = 0xffffa66fc000
+936   linkat(AT_FDCWD, "/dev/shm/sem.MCRJi8", AT_FDCWD, "/dev/shm/sem.mai4-936-04zD1H-r", 0) = 0
+936   newfstatat(6, "", {st_mode=S_IFREG|0600, st_size=32, ...}, AT_EMPTY_PATH) = 0
+936   unlinkat(AT_FDCWD, "/dev/shm/sem.MCRJi8", 0) = 0
+936   newfstatat(AT_FDCWD, "/dev/shm/sem.xBmEg8", 0xfffff6bd1e28, AT_SYMLINK_NOFOLLOW) = -1 ENOENT (No such file or directory)
+936   openat(AT_FDCWD, "/dev/shm/sem.xBmEg8", O_RDWR|O_CREAT|O_EXCL, 0600) = 6
+936   write(6, "\1\0\0\0\0\0\0\0\200\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 32) = 32
+936   mmap(NULL, 32, PROT_READ|PROT_WRITE, MAP_SHARED, 6, 0) = 0xffffa66fb000
+936   linkat(AT_FDCWD, "/dev/shm/sem.xBmEg8", AT_FDCWD, "/dev/shm/sem.mai4-936-04zD1H-f", 0) = 0
+936   newfstatat(6, "", {st_mode=S_IFREG|0600, st_size=32, ...}, AT_EMPTY_PATH) = 0
+936   unlinkat(AT_FDCWD, "/dev/shm/sem.xBmEg8", 0) = 0
+936   newfstatat(4, "", {st_mode=S_IFREG|0644, st_size=0, ...}, AT_EMPTY_PATH) = 0
+936   ftruncate(4, 0)                   = 0
+936   openat(AT_FDCWD, ".lab4-map-9Glbu6", O_RDWR|O_CREAT|O_EXCL, 0600) = 6
+936   unlinkat(AT_FDCWD, ".lab4-map-9Glbu6", 0) = 0
+936   ftruncate(6, 4112)                = 0
+936   mmap(NULL, 4112, PROT_READ|PROT_WRITE, MAP_SHARED, 6, 0) = 0xffffa66f9000
+936   newfstatat(AT_FDCWD, "/dev/shm/sem.G1Cpri", 0xfffff6bd1e28, AT_SYMLINK_NOFOLLOW) = -1 ENOENT (No such file or directory)
+936   openat(AT_FDCWD, "/dev/shm/sem.G1Cpri", O_RDWR|O_CREAT|O_EXCL, 0600) = 7
+936   write(7, "\0\0\0\0\0\0\0\0\200\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 32) = 32
+936   mmap(NULL, 32, PROT_READ|PROT_WRITE, MAP_SHARED, 7, 0) = 0xffffa66f8000
+936   linkat(AT_FDCWD, "/dev/shm/sem.G1Cpri", AT_FDCWD, "/dev/shm/sem.mai4-936-9Glbu6-r", 0) = 0
+936   newfstatat(7, "", {st_mode=S_IFREG|0600, st_size=32, ...}, AT_EMPTY_PATH) = 0
+936   unlinkat(AT_FDCWD, "/dev/shm/sem.G1Cpri", 0) = 0
+936   newfstatat(AT_FDCWD, "/dev/shm/sem.4jBkPb", 0xfffff6bd1e28, AT_SYMLINK_NOFOLLOW) = -1 ENOENT (No such file or directory)
+936   openat(AT_FDCWD, "/dev/shm/sem.4jBkPb", O_RDWR|O_CREAT|O_EXCL, 0600) = 7
+936   write(7, "\1\0\0\0\0\0\0\0\200\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 32) = 32
+936   mmap(NULL, 32, PROT_READ|PROT_WRITE, MAP_SHARED, 7, 0) = 0xffffa66f7000
+936   linkat(AT_FDCWD, "/dev/shm/sem.4jBkPb", AT_FDCWD, "/dev/shm/sem.mai4-936-9Glbu6-f", 0) = 0
+936   newfstatat(7, "", {st_mode=S_IFREG|0600, st_size=32, ...}, AT_EMPTY_PATH) = 0
+936   unlinkat(AT_FDCWD, "/dev/shm/sem.4jBkPb", 0) = 0
+937   dup3(5, 0, 0)                     = 0
+937   dup3(3, 1, 0)                     = 1
+937   execve("./slave", ["slave", "/mai4-936-04zD1H-r", "/mai4-936-04zD1H-f"], 0xfffff6bd55c8 /* 5 vars */ <unfinished ...>
+938   dup3(6, 0, 0)                     = 0
+937   <... execve resumed>)             = 0
+938   dup3(4, 1, 0 <unfinished ...>
+936   wait4(937,  <unfinished ...>
+938   <... dup3 resumed>)               = 1
+936   <... wait4 resumed>0xfffff6bd218c, WNOHANG, NULL) = 0
+938   execve("./slave", ["slave", "/mai4-936-9Glbu6-r", "/mai4-936-9Glbu6-f"], 0xfffff6bd55c8 /* 5 vars */ <unfinished ...>
+936   wait4(938,  <unfinished ...>
+937   mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0 <unfinished ...>
+936   <... wait4 resumed>0xfffff6bd218c, WNOHANG, NULL) = 0
+937   <... mmap resumed>)               = 0xffffa090a000
+938   <... execve resumed>)             = 0
+937   faccessat(AT_FDCWD, "/etc/ld.so.preload", R_OK <unfinished ...>
+936   wait4(937,  <unfinished ...>
+937   <... faccessat resumed>)          = -1 ENOENT (No such file or directory)
+936   <... wait4 resumed>0xfffff6bd218c, WNOHANG, NULL) = 0
+937   openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC <unfinished ...>
+938   mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0 <unfinished ...>
+937   <... openat resumed>)             = 3
+938   <... mmap resumed>)               = 0xffff990e1000
+937   newfstatat(3, "",  <unfinished ...>
+938   faccessat(AT_FDCWD, "/etc/ld.so.preload", R_OK <unfinished ...>
+937   <... newfstatat resumed>{st_mode=S_IFREG|0644, st_size=9335, ...}, AT_EMPTY_PATH) = 0
+938   <... faccessat resumed>)          = -1 ENOENT (No such file or directory)
+937   mmap(NULL, 9335, PROT_READ, MAP_PRIVATE, 3, 0 <unfinished ...>
+938   openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC <unfinished ...>
+937   <... mmap resumed>)               = 0xffffa0907000
+938   <... openat resumed>)             = 3
+938   newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=9335, ...}, AT_EMPTY_PATH) = 0
+937   openat(AT_FDCWD, "/lib/aarch64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC <unfinished ...>
+938   mmap(NULL, 9335, PROT_READ, MAP_PRIVATE, 3, 0 <unfinished ...>
+937   <... openat resumed>)             = 3
+938   <... mmap resumed>)               = 0xffff990de000
+937   newfstatat(3, "",  <unfinished ...>
+938   openat(AT_FDCWD, "/lib/aarch64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC <unfinished ...>
+937   <... newfstatat resumed>{st_mode=S_IFREG|0755, st_size=1651408, ...}, AT_EMPTY_PATH) = 0
+938   <... openat resumed>)             = 3
+937   mmap(NULL, 1826912, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xffffa0713000
+938   newfstatat(3, "",  <unfinished ...>
+937   mmap(0xffffa0720000, 1761376, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0 <unfinished ...>
+938   <... newfstatat resumed>{st_mode=S_IFREG|0755, st_size=1651408, ...}, AT_EMPTY_PATH) = 0
+937   <... mmap resumed>)               = 0xffffa0720000
+938   mmap(NULL, 1826912, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0 <unfinished ...>
+937   munmap(0xffffa0713000, 53248 <unfinished ...>
+938   <... mmap resumed>)               = 0xffff98eea000
+937   <... munmap resumed>)             = 0
+936   wait4(937,  <unfinished ...>
+938   mmap(0xffff98ef0000, 1761376, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0 <unfinished ...>
+936   <... wait4 resumed>0xfffff6bd218c, WNOHANG, NULL) = 0
+937   munmap(0xffffa08cf000, 8288 <unfinished ...>
+938   <... mmap resumed>)               = 0xffff98ef0000
+937   <... munmap resumed>)             = 0
+938   munmap(0xffff98eea000, 24576)     = 0
+938   munmap(0xffff9909f000, 36960 <unfinished ...>
+937   mmap(0xffffa08bc000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x18c000 <unfinished ...>
+938   <... munmap resumed>)             = 0
+937   <... mmap resumed>)               = 0xffffa08bc000
+937   mmap(0xffffa08c2000, 49248, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0 <unfinished ...>
+938   mmap(0xffff9908c000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x18c000 <unfinished ...>
+937   <... mmap resumed>)               = 0xffffa08c2000
+938   <... mmap resumed>)               = 0xffff9908c000
+938   mmap(0xffff99092000, 49248, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0xffff99092000
+937   munmap(0xffffa0907000, 9335 <unfinished ...>
+938   munmap(0xffff990de000, 9335 <unfinished ...>
+937   <... munmap resumed>)             = 0
+938   <... munmap resumed>)             = 0
+937   newfstatat(0, "",  <unfinished ...>
+938   newfstatat(0, "",  <unfinished ...>
+937   <... newfstatat resumed>{st_mode=S_IFREG|0600, st_size=4112, ...}, AT_EMPTY_PATH) = 0
+938   <... newfstatat resumed>{st_mode=S_IFREG|0600, st_size=4112, ...}, AT_EMPTY_PATH) = 0
+937   mmap(NULL, 4112, PROT_READ|PROT_WRITE, MAP_SHARED, 0, 0 <unfinished ...>
+938   mmap(NULL, 4112, PROT_READ|PROT_WRITE, MAP_SHARED, 0, 0 <unfinished ...>
+937   <... mmap resumed>)               = 0xffffa0908000
+938   <... mmap resumed>)               = 0xffff990df000
+937   openat(AT_FDCWD, "/dev/shm/sem.mai4-936-04zD1H-r", O_RDWR|O_NOFOLLOW <unfinished ...>
+936   wait4(937,  <unfinished ...>
+938   openat(AT_FDCWD, "/dev/shm/sem.mai4-936-9Glbu6-r", O_RDWR|O_NOFOLLOW <unfinished ...>
+936   <... wait4 resumed>0xfffff6bd218c, WNOHANG, NULL) = 0
+937   <... openat resumed>)             = 3
+938   <... openat resumed>)             = 3
+937   newfstatat(3, "",  <unfinished ...>
+938   newfstatat(3, "",  <unfinished ...>
+937   <... newfstatat resumed>{st_mode=S_IFREG|0600, st_size=32, ...}, AT_EMPTY_PATH) = 0
+938   <... newfstatat resumed>{st_mode=S_IFREG|0600, st_size=32, ...}, AT_EMPTY_PATH) = 0
+937   mmap(NULL, 32, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0 <unfinished ...>
+938   mmap(NULL, 32, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0 <unfinished ...>
+937   <... mmap resumed>)               = 0xffffa0907000
+938   <... mmap resumed>)               = 0xffff990de000
+937   openat(AT_FDCWD, "/dev/shm/sem.mai4-936-04zD1H-f", O_RDWR|O_NOFOLLOW <unfinished ...>
+938   openat(AT_FDCWD, "/dev/shm/sem.mai4-936-9Glbu6-f", O_RDWR|O_NOFOLLOW <unfinished ...>
+937   <... openat resumed>)             = 3
+938   <... openat resumed>)             = 3
+937   newfstatat(3, "",  <unfinished ...>
+938   newfstatat(3, "",  <unfinished ...>
+937   <... newfstatat resumed>{st_mode=S_IFREG|0600, st_size=32, ...}, AT_EMPTY_PATH) = 0
+938   <... newfstatat resumed>{st_mode=S_IFREG|0600, st_size=32, ...}, AT_EMPTY_PATH) = 0
+937   mmap(NULL, 32, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0 <unfinished ...>
+938   mmap(NULL, 32, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0 <unfinished ...>
+937   <... mmap resumed>)               = 0xffffa0906000
+938   <... mmap resumed>)               = 0xffff990dd000
+937   write(1, "Hll Wrld\n", 9 <unfinished ...>
+938   write(1, "prtng Systms\n", 13 <unfinished ...>
+937   <... write resumed>)              = 9
+936   wait4(937,  <unfinished ...>
+938   <... write resumed>)              = 13
+936   <... wait4 resumed>0xfffff6bd218c, WNOHANG, NULL) = 0
+937   futex(0xffffa0907000, FUTEX_WAIT_BITSET|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+936   futex(0xffffa66fc000, FUTEX_WAKE, 1 <unfinished ...>
+938   futex(0xffff990de000, FUTEX_WAIT_BITSET|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+936   <... futex resumed>)              = 0
+937   <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+936   wait4(938,  <unfinished ...>
+937   munmap(0xffffa0907000, 32 <unfinished ...>
+936   <... wait4 resumed>0xfffff6bd218c, WNOHANG, NULL) = 0
+937   <... munmap resumed>)             = 0
+936   futex(0xffffa66f8000, FUTEX_WAKE, 1 <unfinished ...>
+937   munmap(0xffffa0906000, 32 <unfinished ...>
+936   <... futex resumed>)              = 1
+938   <... futex resumed>)              = 0
+936   wait4(937,  <unfinished ...>
+937   <... munmap resumed>)             = 0
+938   munmap(0xffff990de000, 32 <unfinished ...>
+937   munmap(0xffffa0908000, 4112 <unfinished ...>
+938   <... munmap resumed>)             = 0
+937   <... munmap resumed>)             = 0
+938   munmap(0xffff990dd000, 32)        = 0
+938   munmap(0xffff990df000, 4112)      = 0
+937   +++ exited with 0 +++
+936   <... wait4 resumed>[{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 937
+936   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=937, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+936   unlinkat(AT_FDCWD, "/dev/shm/sem.mai4-936-04zD1H-r", 0 <unfinished ...>
+938   +++ exited with 0 +++
+936   <... unlinkat resumed>)           = 0
+936   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=938, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+936   munmap(0xffffa66fc000, 32)        = 0
+936   unlinkat(AT_FDCWD, "/dev/shm/sem.mai4-936-04zD1H-f", 0) = 0
+936   munmap(0xffffa66fb000, 32)        = 0
+936   munmap(0xffffa66fd000, 4112)      = 0
+936   wait4(938, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 938
+936   unlinkat(AT_FDCWD, "/dev/shm/sem.mai4-936-9Glbu6-r", 0) = 0
+936   munmap(0xffffa66f8000, 32)        = 0
+936   unlinkat(AT_FDCWD, "/dev/shm/sem.mai4-936-9Glbu6-f", 0) = 0
+936   munmap(0xffffa66f7000, 32)        = 0
+936   munmap(0xffffa66f9000, 4112)      = 0
+936   +++ exited with 0 +++

@@ -396,6 +396,52 @@ $1\leq a\leq b\leq\texttt{INT32\_MAX}$.
 Проверка нехватки памяти есть в коде, но искусственный отказ выделения
 памяти в тестах не воспроизводился.
 
+\clearpage
+\subsection{Трассировка системных вызовов}
+Трасса получена в Debian 12 (AArch64) с помощью \texttt{strace 6.1}.
+Полный журнал приведён в файле\\
+\texttt{lab1\_syscall\_carcas/report/traces/lab5.txt}.
+
+Программа \texttt{runtime} сначала считает простые числа на отрезке
+$[1,10]$. Команда \texttt{0} переключает реализацию с перебора делителей
+на решето Эратосфена. Затем программа обрабатывает отрезок $[1,100]$.
+\begin{lstlisting}[style=console,escapechar={},basicstyle=\fontencoding{T1}\selectfont\footnotesize\ttfamily,showstringspaces=false]
+printf '2 1 10\n0\n2 1 100\n' | \
+  strace -e trace=openat,close,mmap,mprotect,munmap,write ./runtime
+\end{lstlisting}
+\begin{lstlisting}[style=console,escapechar={},basicstyle=\fontencoding{T1}\selectfont\footnotesize\ttfamily,showstringspaces=false]
+openat(AT_FDCWD, "./lib/libimplementation1.so", O_RDONLY|O_CLOEXEC) = 3
+mmap(0xffffb62c0000, 131120, PROT_READ|PROT_EXEC, ..., 3, 0) = 0xffffb62c0000
+close(3) = 0
+write(1, "4\n", 2) = 2
+openat(AT_FDCWD, "./lib/libimplementation2.so", O_RDONLY|O_CLOEXEC) = 3
+mmap(0xffffb61e0000, 131136, PROT_READ|PROT_EXEC, ..., 3, 0) = 0xffffb61e0000
+close(3) = 0
+munmap(0xffffb62c0000, 131120) = 0
+write(1, "Library: 2\n", 11) = 11
+write(1, "25\n", 3) = 3
+munmap(0xffffb61e0000, 131136) = 0
+\end{lstlisting}
+По порядку обращений к файлам видно, что программа загружает вторую
+библиотеку до освобождения первой. В функции \texttt{switch\_library}
+сначала открывается новый файл и проверяются адреса обеих функций.
+Если загрузка завершится ошибкой, указатели на текущую реализацию
+останутся действительными.
+
+Функции \texttt{dlopen}, \texttt{dlsym} и \texttt{dlclose} выполняются
+в пользовательском пространстве. В трассе видны обращения загрузчика
+к ядру. Право \texttt{PROT\_EXEC} разрешает выполнение кода из соответствующего
+участка отображения. Закрытие файлового дескриптора после загрузки
+сохраняет отображение. Его адрес и размер позволяют связать последующий
+\texttt{munmap} с конкретной библиотекой.
+\begin{lstlisting}[style=console,escapechar={},basicstyle=\fontencoding{T1}\selectfont\footnotesize\ttfamily,showstringspaces=false]
+4
+Library: 2
+25
+\end{lstlisting}
+Первая строка соответствует числам 2, 3, 5 и 7. Последняя показывает,
+что после переключения вторая реализация нашла 25 простых чисел до 100.
+
 \section{Итог работы}
 В ходе работы созданы две динамические библиотеки и две программы
 для варианта 9. В \fileref{linking}{linking} библиотека выбирается при сборке,

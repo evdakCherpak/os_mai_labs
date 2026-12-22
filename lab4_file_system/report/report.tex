@@ -459,6 +459,52 @@ lst ln
 \texttt{tests/results.txt}. Содержимое файлов работы №2 дополнительно
 сверено по SHA-256 до и после изменений: оно не изменилось.
 
+\clearpage
+\subsection{Трассировка системных вызовов}
+Трасса получена в Debian 12 (AArch64) с помощью \texttt{strace 6.1}.
+Полный журнал приведён в файле\\
+\texttt{lab1\_syscall\_carcas/report/traces/lab4.txt}.
+
+В файле \texttt{input} первые
+две строки задают имена выходных файлов, следующие две содержат текст.
+\begin{lstlisting}[style=console,escapechar={},basicstyle=\fontencoding{T1}\selectfont\footnotesize\ttfamily,showstringspaces=false]
+printf 'odd.txt\neven.txt\nHello World\nOperating Systems\n' > input
+strace -f -e trace=%file,ftruncate,mmap,munmap,dup3,write,futex ./master < input
+\end{lstlisting}
+\begin{lstlisting}[style=console,escapechar={},basicstyle=\fontencoding{T1}\selectfont\footnotesize\ttfamily,showstringspaces=false]
+936 openat(AT_FDCWD, ".lab4-map-04zD1H", O_RDWR|O_CREAT|O_EXCL, 0600) = 5
+936 unlinkat(AT_FDCWD, ".lab4-map-04zD1H", 0) = 0
+936 ftruncate(5, 4112) = 0
+936 mmap(NULL, 4112, PROT_READ|PROT_WRITE, MAP_SHARED, 5, 0) = 0xffffa66fd000
+937 dup3(5, 0, 0) = 0
+937 dup3(3, 1, 0) = 1
+937 execve("./slave", ["slave", "/mai4-936-04zD1H-r", "/mai4-936-04zD1H-f"], ...) = 0
+937 mmap(NULL, 4112, PROT_READ|PROT_WRITE, MAP_SHARED, 0, 0) = 0xffffa0908000
+937 write(1, "Hll Wrld\n", 9) = 9
+936 munmap(0xffffa66fd000, 4112) = 0
+\end{lstlisting}
+Родитель создаёт временный файл, сразу удаляет его имя и задаёт размер
+блока вызовом \texttt{ftruncate}. После \texttt{unlinkat} открытый дескриптор
+продолжает ссылаться на файл. В 64-разрядной сборке блок занимает 4112 байт
+с учётом поля длины, признака завершения, массива из 4096 байт и выравнивания.
+
+При запуске обработчика родитель передаёт ему открытый файл через
+дескриптор 0. Вызов \texttt{execve} заменяет адресное пространство,
+поэтому \texttt{slave} заново отображает файл. Оба вызова \texttt{mmap}
+используют \texttt{MAP\_SHARED}. Отображения могут иметь разные виртуальные
+адреса, при этом изменения одних и тех же байтов видны обоим процессам.
+
+Родитель заполняет блок и сигнализирует о готовности через именованный
+семафор. После обработки ребёнок освобождает блок для следующей записи.
+Копирование в отображённую память выполняется обычными инструкциями
+процессора. Поэтому передача строки между процессами здесь не требует
+отдельной пары \texttt{write}/\texttt{read}, характерной для обмена через канал.
+Вызов \texttt{write} у ребёнка записывает уже отфильтрованный результат.
+\begin{lstlisting}[style=console,escapechar={},basicstyle=\fontencoding{T1}\selectfont\footnotesize\ttfamily,showstringspaces=false]
+odd.txt    Hll Wrld
+even.txt   prtng Systms
+\end{lstlisting}
+
 \section{Итог работы}
 Реализована задача варианта 18 лабораторной работы №2 с передачей строк
 через отображаемые файлы. Сохранены две отдельные программы, два дочерних

@@ -1,0 +1,214 @@
+\clearpage
+\phantomsection
+\section*{Приложение Б. Трассировка системных вызовов}
+\addcontentsline{toc}{section}{Приложение Б. Трассировка системных вызовов}
+\begingroup
+\lstset{basicstyle=\ttfamily\small,keepspaces=true}
+\newcommand{\labtrace}[1]{\phantomsection\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
+
+Ниже представлен анализ трасс системных вызовов всех остальных лабораторных работ.
+
+\labtrace{Б.1. Работа №2. Передача строк через каналы}
+Родительский процесс распределяет строки между двумя обработчиками.
+Проследим путь первой и третьей строк до первого выходного файла.
+\begin{lstlisting}
+strace -f -e trace=openat,pipe2,clone,dup3,execve,read,write,close ./master < input.txt
+\end{lstlisting}
+\begin{lstlisting}
+532 openat(AT_FDCWD, "out1.txt", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 3
+532 pipe2([5, 6], 0) = 0
+532 clone(..., flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, ...) = 533
+533 dup3(5, 0, 0) = 0
+533 dup3(3, 1, 0) = 1
+533 execve("./slave", ["slave"], ...) = 0
+532 write(6, "Hello World\n", 12) = 12
+532 write(6, "abcdefghij\n", 11) = 11
+532 close(6) = 0
+533 read(0, "Hello World\nabcdefghij\n", 4096) = 23
+533 write(1, "Hll Wrld\nbcdfghj\n", 17) = 17
+533 read(0, "", 4096) = 0
+\end{lstlisting}
+Вызов \texttt{pipe2} создаёт канал с дескрипторами 5 для чтения и 6 для
+записи. В дочернем процессе первый вызов \texttt{dup3} связывает стандартный
+ввод с каналом, а второй перенаправляет стандартный вывод в файл
+\texttt{out1.txt}, открытый под номером 3. После \texttt{execve} программа
+\texttt{slave} работает с привычными дескрипторами 0 и 1.
+
+Две записи по 12 и 11 байт обработчик получил одним чтением на 23 байта.
+Канал передаёт поток байтов, поэтому границу строки программа определяет
+по символу перевода строки. После удаления гласных в файл попало 17 байт.
+Когда все пишущие концы закрыты и данные исчерпаны, \texttt{read} возвращает ноль.
+
+\clearpage
+\labtrace{Б.2. Работа №3. Создание потоков и ожидание на барьере}
+Программа выполняет две итерации морфологических операций над матрицей
+$600\times600$. Из трёх участников вычисления один уже существует при
+входе в программу. Поэтому в трассе появляются два новых потока.
+\begin{lstlisting}
+strace -f -e trace=clone3,futex,exit,exit_group ./morph -t 3 -g 600x600 -k 2 -q
+\end{lstlisting}
+\begin{lstlisting}
+625 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|
+            ..., stack_size=0x80ea60, ...} => {parent_tid=[626]}, 88) = 626
+626 futex(0xffffc4d83010, FUTEX_WAIT_BITSET_PRIVATE|..., 0, ...) <unfinished ...>
+625 clone3({flags=...|CLONE_THREAD|..., ...} => {parent_tid=[627]}, 88) = 627
+625 futex(0xffffc4d83010, FUTEX_WAIT_BITSET_PRIVATE|..., 0, ...) <unfinished ...>
+627 futex(0xffffc4d83010, FUTEX_WAKE_PRIVATE, 2147483647) = 2
+625 <... futex resumed>) = 0
+626 <... futex resumed>) = 0
+\end{lstlisting}
+Флаги \texttt{CLONE\_VM} и \texttt{CLONE\_THREAD} означают, что потоки
+работают в общем адресном пространстве и входят в одну группу потоков.
+Поэтому всем трём доступна одна матрица. Флаг \texttt{CLONE\_FILES}
+указывает на общую таблицу файловых дескрипторов.
+
+Потоки 626 и 625 ждут на одном адресе, заканчивающемся на
+\texttt{3010}. Последним на стартовый барьер приходит поток 627.
+В операции пробуждения аргумент 2147483647 задаёт верхнюю границу числа
+пробуждаемых, а результат 2 показывает, сколько потоков ядро действительно
+разбудило. Строки \texttt{resumed} завершают два ранее начатых вызова.
+Их повторный подсчёт дал бы завышенную статистику.
+
+Между итерациями роли меняются. По следующей выдержке видно, что теперь
+оба рабочих потока ждут, а продолжить вычисления им разрешает главный поток.
+\begin{lstlisting}
+627 futex(0xffffc4d83014, FUTEX_WAIT_BITSET_PRIVATE|..., 0, ...) <unfinished ...>
+626 futex(0xffffc4d83014, FUTEX_WAIT_BITSET_PRIVATE|..., 0, ...) <unfinished ...>
+625 futex(0xffffc4d83014, FUTEX_WAKE_PRIVATE, 2147483647) = 2
+\end{lstlisting}
+Барьер нужен, чтобы все участники завершили запись предыдущего результата
+до того, как кто-либо начнёт читать его на следующей итерации.
+\clearpage
+\labtrace{Б.3. Работа №4. Обмен через отображаемый файл}
+Повторим задачу фильтрации из работы №2. В файле \texttt{input} первые
+две строки задают имена выходных файлов, следующие две содержат текст.
+\begin{lstlisting}
+printf 'odd.txt\neven.txt\nHello World\nOperating Systems\n' > input
+strace -f -e trace=%file,ftruncate,mmap,dup3,write,futex ./master < input
+\end{lstlisting}
+\begin{lstlisting}
+936 openat(AT_FDCWD, ".lab4-map-04zD1H", O_RDWR|O_CREAT|O_EXCL, 0600) = 5
+936 unlinkat(AT_FDCWD, ".lab4-map-04zD1H", 0) = 0
+936 ftruncate(5, 4112) = 0
+936 mmap(NULL, 4112, PROT_READ|PROT_WRITE, MAP_SHARED, 5, 0) = 0xffffa66fd000
+937 dup3(5, 0, 0) = 0
+937 dup3(3, 1, 0) = 1
+937 execve("./slave", ["slave", "/mai4-936-04zD1H-r", "/mai4-936-04zD1H-f"], ...) = 0
+937 mmap(NULL, 4112, PROT_READ|PROT_WRITE, MAP_SHARED, 0, 0) = 0xffffa0908000
+937 write(1, "Hll Wrld\n", 9) = 9
+936 munmap(0xffffa66fd000, 4112) = 0
+\end{lstlisting}
+Родитель создаёт временный файл, сразу удаляет его имя и задаёт размер
+блока вызовом \texttt{ftruncate}. После \texttt{unlinkat} открытый дескриптор
+продолжает ссылаться на файл. В 64-разрядной сборке блок занимает 4112 байт
+с учётом поля длины, признака завершения, массива из 4096 байт и выравнивания.
+
+При запуске обработчика родитель передаёт ему открытый файл через
+дескриптор 0. Вызов \texttt{execve} заменяет адресное пространство,
+поэтому \texttt{slave} заново отображает файл. Оба вызова \texttt{mmap}
+используют \texttt{MAP\_SHARED}. Отображения могут иметь разные виртуальные
+адреса, при этом изменения одних и тех же байтов видны обоим процессам.
+
+Родитель заполняет блок и сигнализирует о готовности через именованный
+семафор. После обработки ребёнок освобождает блок для следующей записи.
+Копирование в отображённую память выполняется обычными инструкциями
+процессора. Поэтому передача строки между процессами здесь не требует
+отдельной пары \texttt{write}/\texttt{read}, которую мы видели в работе №2.
+Вызов \texttt{write} у ребёнка записывает уже отфильтрованный результат.
+\begin{lstlisting}
+odd.txt    Hll Wrld
+even.txt   prtng Systms
+\end{lstlisting}
+
+\clearpage
+\labtrace{Б.4. Работа №5. Смена динамической библиотеки}
+Программа \texttt{runtime} сначала считает простые числа на отрезке
+$[1,10]$. Команда \texttt{0} переключает реализацию с перебора делителей
+на решето Эратосфена. Затем программа обрабатывает отрезок $[1,100]$.
+\begin{lstlisting}
+printf '2 1 10\n0\n2 1 100\n' | \
+  strace -e trace=openat,close,mmap,mprotect,munmap,write ./runtime
+\end{lstlisting}
+\begin{lstlisting}
+openat(AT_FDCWD, "./lib/libimplementation1.so", O_RDONLY|O_CLOEXEC) = 3
+mmap(0xffffb62c0000, 131120, PROT_READ|PROT_EXEC, ..., 3, 0) = 0xffffb62c0000
+close(3) = 0
+write(1, "4\n", 2) = 2
+openat(AT_FDCWD, "./lib/libimplementation2.so", O_RDONLY|O_CLOEXEC) = 3
+mmap(0xffffb61e0000, 131136, PROT_READ|PROT_EXEC, ..., 3, 0) = 0xffffb61e0000
+close(3) = 0
+munmap(0xffffb62c0000, 131120) = 0
+write(1, "Library: 2\n", 11) = 11
+write(1, "25\n", 3) = 3
+munmap(0xffffb61e0000, 131136) = 0
+\end{lstlisting}
+По порядку обращений к файлам видно, что программа загружает вторую
+библиотеку до освобождения первой. В функции \texttt{switch\_library}
+сначала открывается новый файл и проверяются адреса обеих функций.
+Если загрузка завершится ошибкой, указатели на текущую реализацию
+останутся действительными.
+
+Функции \texttt{dlopen}, \texttt{dlsym} и \texttt{dlclose} выполняются
+в пользовательском пространстве. В трассе видны обращения загрузчика
+к ядру. Право \texttt{PROT\_EXEC} разрешает выполнение кода из соответствующего
+участка отображения. Закрытие файлового дескриптора после загрузки
+сохраняет отображение. Его адрес и размер позволяют связать последующий
+\texttt{munmap} с конкретной библиотекой.
+\begin{lstlisting}
+4
+Library: 2
+25
+\end{lstlisting}
+Первая строка соответствует числам 2, 3, 5 и 7. Последняя показывает,
+что после переключения вторая реализация нашла 25 простых чисел до 100.
+
+\clearpage
+\labtrace{Б.5. Работы №6--8. Очереди сообщений ZeroMQ}
+В контрольном запуске созданы корень с идентификатором 1 и дочерний узел 2.
+На втором узле программа записала и прочитала значение ключа \texttt{Key}.
+Затем включена проверка доступности с периодом 500~мс. Пауза оставляет
+узлам время для обмена сигналами до завершения контроллера.
+\begin{lstlisting}
+(printf 'create 1\ncreate 2\nexec 2 Key 42\nexec 2 Key\nheartbit 500\n'
+ sleep 2
+ printf 'exit\n') | strace -f -s 48 -e trace=%network,execve,write,kill,wait4 ./controller
+\end{lstlisting}
+\begin{lstlisting}
+983 bind(9, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/0"}, 22) = 0
+986 execve("./controller", ["./controller", "--worker", ...], ...) = 0
+985 connect(11, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/1"}, 22) = -1 ENOENT
+986 bind(9, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/1"}, 22) = 0
+985 connect(11, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/1"}, 22) = 0
+983 write(1, "Ok: 986\n", 8) = 8
+989 execve("./controller", ["./controller", "--worker", ...], ...) = 0
+989 bind(9, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/2"}, 22) = 0
+988 connect(14, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/2"}, 22) = 0
+983 write(1, "Ok: 989\n", 8) = 8
+\end{lstlisting}
+Контроллер 983 привязывает входной сокет к адресу с окончанием
+\texttt{/0}. Поток ввода-вывода 985 делает первую попытку подключения
+к \texttt{/1} раньше, чем процесс 986 успевает создать сокет. Отсюда
+\texttt{ENOENT}. После \texttt{bind} повторный \texttt{connect} возвращает
+ноль. Контроллер получает подтверждение и выводит PID узла.
+
+\begin{lstlisting}
+985 sendto(11, ..., 2162, 0, NULL, 0) = 2162
+983 write(1, "Ok\n", 3) = 3
+988 sendto(14, ..., 2162, 0, NULL, 0) = 2162
+991 recvfrom(10, ..., 8192, 0, NULL, NULL) = 2162
+991 sendto(12, ..., 2162, 0, NULL, 0) = 2162
+988 sendto(12, ..., 2162, 0, NULL, 0) = 2162
+985 recvfrom(12, ..., 8192, 0, NULL, NULL) = 2162
+983 write(1, "Ok:2\n", 5) = 5
+983 write(1, "Ok:2: 42\n", 9) = 9
+\end{lstlisting}
+Данные двух команд \texttt{exec} прошли через корень к узлу 2.
+На каждом переходе ZeroMQ объединила два кадра в одну отправку
+на 2162 байта. В \texttt{recvfrom} число 8192 задаёт вместимость буфера,
+а 2162 показывает число полученных байтов. В приложении сохранились
+границы сообщений, поэтому контроллер выдал отдельные ответы о записи
+и чтении. Подтверждение \texttt{Ok} для команды \texttt{heartbit} появилось
+раньше обоих результатов. Значит, контроллер принял следующую команду,
+пока предыдущие запросы ещё выполнялись.
+
+\endgroup

@@ -1,0 +1,330 @@
+\documentclass[12pt,a4paper]{article}
+
+\makeatletter
+\input{log-style}
+\makeatother
+
+\usepackage{needspace}
+\hypersetup{hidelinks}
+\setlength{\emergencystretch}{3em}
+\lstset{escapechar={},keepspaces=true}
+\lstdefinestyle{console}{
+  language={},
+  numbers=none,
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  basicstyle=\footnotesize\ttfamily,
+  identifierstyle=\color{black},
+  keywordstyle=\color{black},
+  stringstyle=\color{black}
+}
+
+\newcommand{\lstlinetarget}[1]{\raisebox{\baselineskip}[0pt][0pt]{\hypertarget{\lstname.#1}{}}#1}
+\lstset{numberstyle=\footnotesize\lstlinetarget}
+
+% Code references: \deffn{key}{file}{line} declares where a definition starts,
+% \fn{key} prints the key as a link, \coderef{key}{text} prints custom text.
+% The line numbers below must match the sources in ../src.
+\newcommand{\deffn}[3]{\expandafter\def\csname cref@#1\endcsname{#2.#3}}
+\newcommand{\coderef}[2]{%
+  \ifcsname cref@#1\endcsname
+    \hyperlink{\csname cref@#1\endcsname}{\textcolor{blue}{\texttt{#2}}}%
+  \else
+    \errmessage{Unknown code reference: #1}%
+  \fi}
+\newcommand{\fn}[1]{\coderef{#1}{\detokenize{#1}}}
+\deffn{controller.c}{controller.c}{1}
+\deffn{path_to}{controller.c}{86}
+\deffn{tick}{controller.c}{135}
+\deffn{create_node}{controller.c}{215}
+\deffn{remove_node}{controller.c}{247}
+\deffn{execute}{controller.c}{278}
+\deffn{worker.c}{worker.c}{1}
+\deffn{access_key}{worker.c}{19}
+\deffn{handle_packet}{worker.c}{58}
+\deffn{send_heartbeat_if_due}{worker.c}{88}
+\deffn{queue.c}{queue.c}{1}
+\deffn{queue_open}{queue.c}{56}
+\deffn{queue_send}{queue.c}{103}
+\deffn{queue.h}{queue.h}{1}
+\deffn{queue_open}{queue.h}{46}
+\deffn{queue_send}{queue.h}{49}
+\deffn{Makefile}{Makefile}{1}
+\deffn{integration.py}{integration.py}{1}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\begin{center}
+    \includegraphics[width=\textwidth]{mai_header.jpg}
+
+    \vspace{1cm}
+    Министерство науки и высшего образования Российской Федерации\\
+    Федеральное государственное бюджетное образовательное учреждение высшего образования\\
+    \textbf{Московский авиационный институт}\\
+    (Национальный исследовательский университет)
+
+    \vspace{1.5cm}
+    Институт № 8 \enquote{Компьютерные науки и прикладная математика}\\
+    Кафедра 806
+
+    \vspace{2cm}
+    {\large\textbf{Отчёт по лабораторным работам №6--8}}\\[0.3cm]
+    {\textbf{Дисциплина}}: \enquote{Операционные системы и архитектура компьютера}\\[0.3cm]
+    {\textbf{Тема}}: \enquote{Асинхронная обработка запросов в дереве процессов}\\[0.3cm]
+    {\textbf{Вариант}}: 42
+\end{center}
+
+\vspace{2cm}
+\begin{flushright}
+    {\textbf{Выполнил:}}\\
+    студент группы М8О-206БВ-25\\
+    Ширанков М.С.\\[0.3cm]
+    {\textbf{Проверил:}}\\
+    Ассистент Центра ТОП-ИТ\\
+    Ефимов Д.А.
+\end{flushright}
+
+\vfill
+\begin{center}
+    Москва 2026
+\end{center}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+\tableofcontents
+\newpage
+
+\section{Цель работы}
+В работе №6 требуется освоить управление обменом через очереди сообщений, в работе №7 --- отложенное получение результатов вычислений, в работе №8 --- интеграцию программных компонентов. Общая задача трёх работ состоит в построении сети процессов, в которой команды и ответы передаются по дереву.
+
+\section{Задание}
+Реализовать распределённую систему, в которой управляющий процесс принимает команды пользователя и асинхронно передаёт запросы вычислительным узлам через очереди сообщений.
+
+\textbf{Топология --- идеально сбалансированное бинарное дерево.}
+При создании узла на каждом уровне выбирать поддерево с меньшим числом узлов. Если размеры равны, выбирать левое поддерево. Команда \texttt{create id [parent]} создаёт процесс с заданным пользователем идентификатором. Положение узла определяет дерево, поэтому параметр \texttt{parent} игнорируется. Команда \texttt{remove id} завершает выбранный процесс с сохранением работоспособности остальных узлов.
+
+\textbf{Набор команд --- запись и чтение в локальном целочисленном словаре.}
+Каждый вычислительный узел хранит собственные пары «ключ~--- значение». Команда \texttt{exec id name value} создаёт или обновляет запись на узле \texttt{id}, а \texttt{exec id name} возвращает значение либо сообщает об отсутствии ключа. Ключ состоит из одной или нескольких латинских букв или цифр. Значения и идентификаторы имеют тип \texttt{int64\_t}.
+
+\textbf{Проверка доступности --- периодические сигналы от узлов.}
+Команда \texttt{heartbit t} задаёт период $t$ в миллисекундах. Каждый вычислительный узел с этим интервалом посылает сигнал управляющему процессу. Если за $4t$ миллисекунд от узла не поступило ни одного сигнала, управляющий процесс выводит его идентификатор и сообщает о недоступности.
+
+\section{Ход работы}
+\subsection{Структура программы и запуск}
+Один исполняемый файл имеет два режима. При обычном запуске программа читает команды пользователя. Для каждого вычислительного узла она запускает новый процесс с аргументом \texttt{--worker}. После создания семи узлов в системе работают восемь процессов. Полные исходные тексты приведены в приложении~А.
+\begin{itemize}
+    \item \fn{controller.c} принимает команды, хранит таблицу узлов и сопоставляет запросы с ответами.
+    \item \fn{worker.c} хранит словарь одного узла, обрабатывает адресованные ему команды и пересылает остальные пакеты.
+    \item \fn{queue.c} открывает сокеты и передаёт пакеты по IPC. Общие типы пакета и маршрута объявлены в \fn{queue.h}.
+    \item \fn{Makefile} собирает программу и отчёт, а \fn{integration.py} проверяет систему через её командный интерфейс.
+\end{itemize}
+
+Для сборки нужны компилятор C17, POSIX-среда, библиотека ZeroMQ и \texttt{pkg-config}. Тесты запускаются с помощью Python 3. Команды выполняются из каталога лабораторной работы.
+\begin{lstlisting}[style=console]
+make
+./controller
+make test
+make report
+\end{lstlisting}
+
+\subsection{Дерево и создание процессов}
+Все вычислительные процессы запускает контроллер. Родительская связь в бинарном дереве задаёт маршрут пакетов. Она может измениться при удалении вершины, пока PID продолжающего работать процесса остаётся прежним.
+
+
+Управляющий процесс хранит узлы в порядке добавления. Для номеров позиций от 1 до 7 дерево имеет следующий вид. Числа обозначают позиции, которые могут отличаться от пользовательских идентификаторов.
+\begin{lstlisting}[style=console]
+          1
+        /   \
+       2     3
+      / \   / \
+     4   6 5   7
+\end{lstlisting}
+Функция \fn{path_to} восстанавливает маршрут по позиции вершины. Путь задают биты номера позиции после старшей единицы. Их читают от младшего бита к старшему: ноль означает левый переход, единица --- правый. Например, у позиции $6=110_2$ путь идёт влево, затем вправо. На каждом уровне вставки чередуются между двумя поддеревьями. Поэтому размеры поддеревьев каждой вершины различаются не более чем на один.
+
+Функция \fn{create_node} запускает экземпляр программы через \texttt{posix\_spawnp} и проверяет его доступность по новому маршруту. Клиент получает PID только после ответа. При удалении \fn{remove_node} дожидается исходов ранее отправленных запросов, проверяет удаляемую вершину, завершает её процесс и освобождает позицию. На освободившееся место переносится последняя запись. Завершившиеся процессы сдвигаются в конец таблицы, а оставшиеся узлы получают обновлённые обратные маршруты. Перестройка меняет связи между процессами. Словари живых узлов при этом сохраняются в их адресных пространствах.
+
+\subsection{Обмен сообщениями через ZeroMQ}
+Брокер сообщений --- посредник, который принимает сообщения от отправителей и передаёт их получателям. В перечне допустимых технологий задания указан ZeroMQ. В этой реализации процессы связываются напрямую: библиотека \texttt{libzmq} встроена в каждый процесс, очереди обслуживаются его сокетами. Промежуточные вершины дерева сами пересылают пакеты. Для запуска системы достаточно выполнить \texttt{./controller}.
+
+
+Функция \fn{queue_open} создаёт у каждого процесса входной сокет ZeroMQ типа \texttt{PULL}. Для отправки соседу открывается сокет \texttt{PUSH}. Адреса находятся в отдельном временном каталоге экземпляра программы. Адрес вычислительного процесса содержит уникальный номер запуска, поэтому повторное создание того же идентификатора ведёт к новому словарю.
+
+Пакет содержит два стека адресов, номер запроса и операцию. Первый стек задаёт путь к получателю. Во второй каждый отправитель добавляет свой адрес, формируя обратный путь. Промежуточный узел вызывает \fn{queue_send}: функция снимает с маршрута один адрес и пересылает сообщение следующему соседу. Сокеты и семантика очередей описаны в \href{https://libzmq.readthedocs.io/en/latest/zmq_socket.html}{руководстве libzmq}. 
+
+\subsection{Асинхронный запрос и локальный словарь}
+При команде \texttt{exec 6 Key 42} функция \fn{execute} заполняет пакет записи, присваивает ему номер и регистрирует ожидаемый ответ. В дереве из контрольного примера пакет проходит путь $1\to2\to6$. Узлы 1 и 2 только пересылают пакет. На узле 6 функция \fn{handle_packet} вызывает \fn{access_key}. Конечный узел двоичным поиском находит ключ в отсортированном массиве пар. При записи нового ключа он сдвигает последующие элементы. Затем узел формирует и отправляет ответ по обратному пути. Номер запроса позволяет сопоставить ответ с командой, даже когда ответы от разных узлов пришли в другом порядке. На ответ отводится 1500 мс. В это время управляющий процесс принимает следующие команды \texttt{exec}. Для чтения стандартного ввода и ожидания сообщений используется \texttt{zmq\_poll}.
+
+\subsection{Проверка доступности}
+Узлы отсчитывают интервалы по монотонным часам. Функция \fn{send_heartbeat_if_due} отправляет сигнал, а \fn{tick} проверяет время с момента его последнего получения. Порог равен $4t$. Фактический момент вывода зависит также от планирования процессов и доставки пакетов. Сигнал проходит от узла через его предков к управляющему процессу. При потере промежуточного узла сигналы его потомков также перестают доходить. Для каждого узла хранится момент последнего сигнала и признак уже выведенного уведомления. Команда \texttt{ping id} позволяет отдельно проверить маршрут запросом с ответом.
+
+\section{Используемые системные вызовы и библиотечные функции}
+\begin{longtable}{|p{0.33\textwidth}|p{0.57\textwidth}|}
+\hline
+\rowcolor{lightgray}\textbf{Вызов} & \textbf{Роль в работе} \\ \hline\endhead
+\texttt{posix\_spawnp} & Запускает экземпляр программы в режиме вычислительного узла. \\ \hline
+\texttt{kill}, \texttt{waitpid} & Завершают выбранный процесс и забирают его статус. Режим \texttt{WNOHANG} позволяет проверять завершение во время обслуживания очередей. \\ \hline
+\texttt{clock\_gettime} & Даёт монотонное время для интервалов сигналов и срока ожидания ответа. \\ \hline
+\texttt{mkdtemp}, \texttt{unlink}, \texttt{rmdir} & Создают отдельный каталог для IPC-адресов одного контроллера и освобождают его при завершении. \\ \hline
+\texttt{zmq\_bind}, \texttt{zmq\_connect} & Привязывают входящий сокет к локальному адресу и подключают исходящий сокет к соседу. \\ \hline
+\texttt{zmq\_send}, \texttt{zmq\_msg\_recv} & Передают по одному целому пакету с операцией, маршрутами и данными. \\ \hline
+\texttt{zmq\_poll}, \texttt{read} & Позволяют обслуживать ответы и читать команды со стандартного ввода в одном цикле. \\ \hline
+\end{longtable}
+
+\needspace{19\baselineskip}
+\section{Проверка работы}
+\subsection{Контрольный пример}
+Созданы узлы 10 и 12. При создании указан дополнительный аргумент родителя 999. Обе команды завершаются успешно: в топологии 4 позицию определяет размер поддеревьев. Дальнейший диалог показывает независимость словарей и сохранение значения после удаления соседа.
+\begin{lstlisting}[style=console]
+> exec 10 MyVar 5
+Ok:10
+> exec 12 MyVar
+Ok:12: 'MyVar' not found
+> exec 10 MyVar
+Ok:10: 5
+> remove 12
+Ok
+> remove 12
+Error: Not found
+> exec 10 MyVar
+Ok:10: 5
+\end{lstlisting}
+
+\subsection{Автоматические проверки}
+Сборка проверена в macOS на arm64 с Clang в режиме C17 и библиотекой ZeroMQ 4.3.5. В \fn{integration.py} четыре сценария. В проверке жизненного цикла тест получает PID из ответа \texttt{create}, проверяет существование процесса и после успешного \texttt{remove} проверяет, что ОС больше не находит этот PID.
+
+
+В проверке перестройки дерева создаются семь узлов. После удаления внутренней вершины и корня программа читает ранее записанные значения, в том числе нижнюю границу знакового 64-разрядного типа. Проверяются повторное создание узла, переполнение числа и недопустимый символ в ключе. Фрагмент диалога из проверки:
+\begin{lstlisting}[style=console]
+> exec 6 Key -9223372036854775808
+Ok:6
+> exec 6 Key
+Ok:6: -9223372036854775808
+> exec 3 Missing
+Ok:3: 'Missing' not found
+> exec 2 bad_key
+Error:2: Invalid arguments
+\end{lstlisting}
+
+\needspace{14\baselineskip}
+Проверка роста словаря заполняет его ключами в обратном порядке, добавляет ключ длиной 8192 символа, обновляет существующую запись и сверяет все значения.
+
+В тесте отказа создаются узлы с идентификаторами от 1 до 5. Включается \texttt{heartbit 250}, затем процесс узла 2 получает \texttt{SIGKILL}. Управляющий процесс обнаруживает потерю узлов 2 и 4. Следом отправляются два запроса подряд: чтение на узле 4 и запись на узле 5. Результат записи приходит до истечения срока ожидания чтения.
+\begin{lstlisting}[style=console]
+> exec 4 Key
+> exec 5 Key 42
+Ok:5
+Error:4: Node is unavailable
+> ping 1
+Ok: 1
+> ping 2
+Ok: 0
+> create 6
+Error: Parent is unavailable
+\end{lstlisting}
+
+\clearpage
+\subsection{Трассировка системных вызовов}
+Трасса получена в Debian 12 (AArch64) с помощью \texttt{strace 6.1}.
+Полный журнал приведён в файле\\
+\texttt{lab1\_syscall\_carcas/report/traces/lab678.txt}.
+
+В контрольном запуске созданы корень с идентификатором 1 и дочерний узел 2.
+На втором узле программа записала и прочитала значение ключа \texttt{Key}.
+Затем включена проверка доступности с периодом 500~мс. Пауза оставляет
+узлам время для обмена сигналами до завершения контроллера.
+\begin{lstlisting}[style=console,escapechar={},basicstyle=\fontencoding{T1}\selectfont\footnotesize\ttfamily,showstringspaces=false]
+(printf 'create 1\ncreate 2\nexec 2 Key 42\nexec 2 Key\nheartbit 500\n'
+ sleep 2
+ printf 'exit\n') | strace -f -s 48 \
+   -e trace=%network,execve,write,kill,wait4 ./controller
+\end{lstlisting}
+\begin{lstlisting}[style=console,escapechar={},basicstyle=\fontencoding{T1}\selectfont\footnotesize\ttfamily,showstringspaces=false]
+983 bind(9, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/0"}, 22) = 0
+986 execve("./controller", ["./controller", "--worker", ...], ...) = 0
+985 connect(11, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/1"}, 22) = -1 ENOENT
+986 bind(9, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/1"}, 22) = 0
+985 connect(11, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/1"}, 22) = 0
+983 write(1, "Ok: 986\n", 8) = 8
+989 execve("./controller", ["./controller", "--worker", ...], ...) = 0
+989 bind(9, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/2"}, 22) = 0
+988 connect(14, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/2"}, 22) = 0
+983 write(1, "Ok: 989\n", 8) = 8
+\end{lstlisting}
+Контроллер 983 привязывает входной сокет к адресу с окончанием
+\texttt{/0}. Поток ввода-вывода 985 делает первую попытку подключения
+к \texttt{/1} раньше, чем процесс 986 успевает создать сокет. Отсюда
+\texttt{ENOENT}. После \texttt{bind} повторный \texttt{connect} возвращает
+ноль. Контроллер получает подтверждение и выводит PID узла.
+
+\begin{lstlisting}[style=console,escapechar={},basicstyle=\fontencoding{T1}\selectfont\footnotesize\ttfamily,showstringspaces=false]
+985 sendto(11, ..., 2162, 0, NULL, 0) = 2162
+983 write(1, "Ok\n", 3) = 3
+988 sendto(14, ..., 2162, 0, NULL, 0) = 2162
+991 recvfrom(10, ..., 8192, 0, NULL, NULL) = 2162
+991 sendto(12, ..., 2162, 0, NULL, 0) = 2162
+988 sendto(12, ..., 2162, 0, NULL, 0) = 2162
+985 recvfrom(12, ..., 8192, 0, NULL, NULL) = 2162
+983 write(1, "Ok:2\n", 5) = 5
+983 write(1, "Ok:2: 42\n", 9) = 9
+\end{lstlisting}
+Данные двух команд \texttt{exec} прошли через корень к узлу 2.
+На каждом переходе ZeroMQ объединила два кадра в одну отправку
+на 2162 байта. В \texttt{recvfrom} число 8192 задаёт вместимость буфера,
+а 2162 показывает число полученных байтов. В приложении сохранились
+границы сообщений, поэтому контроллер выдал отдельные ответы о записи
+и чтении. Подтверждение \texttt{Ok} для команды \texttt{heartbit} появилось
+раньше обоих результатов. Контроллер обработал следующую команду до получения обоих ответов.
+
+\section{Итог работы}
+Обмен по очередям ZeroMQ позволил разделить ввод команд и выполнение операций над локальными словарями. Проверка с принудительным завершением процесса показала, что сбой прерывает маршрут к его потомкам. Корень и соседняя ветвь продолжают отвечать. При штатном удалении внутреннего узла перестройка дерева сохраняет доступ к словарям остальных процессов.
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{section}{Приложение А. Исходный код программы}
+\begin{center}
+    {\large\bfseries ПРИЛОЖЕНИЕ А}\\[0.2cm]
+    {\bfseries Исходный код программы}
+\end{center}
+\lstset{basicstyle=\fontencoding{T1}\selectfont\footnotesize\ttfamily}
+\needspace{8\baselineskip}
+\phantomsection
+\addcontentsline{toc}{subsection}{А.1. controller.c}
+\subsection*{А.1. controller.c}
+\lstinputlisting[name=controller.c,language=C]{../src/controller.c}
+
+\needspace{8\baselineskip}
+\phantomsection
+\addcontentsline{toc}{subsection}{А.2. worker.c}
+\subsection*{А.2. worker.c}
+\lstinputlisting[name=worker.c,language=C]{../src/worker.c}
+
+\needspace{8\baselineskip}
+\phantomsection
+\addcontentsline{toc}{subsection}{А.3. queue.c}
+\subsection*{А.3. queue.c}
+\lstinputlisting[name=queue.c,language=C]{../src/queue.c}
+
+\needspace{8\baselineskip}
+\phantomsection
+\addcontentsline{toc}{subsection}{А.4. queue.h}
+\subsection*{А.4. queue.h}
+\lstinputlisting[name=queue.h,language=C]{../include/queue.h}
+
+\needspace{8\baselineskip}
+\phantomsection
+\addcontentsline{toc}{subsection}{А.5. Makefile}
+\subsection*{А.5. Makefile}
+\lstinputlisting[name=Makefile,language=make]{../Makefile}
+
+\needspace{8\baselineskip}
+\phantomsection
+\addcontentsline{toc}{subsection}{А.6. integration.py}
+\subsection*{А.6. integration.py}
+\lstinputlisting[name=integration.py,language=Python]{../test/integration.py}
+
+\end{document}

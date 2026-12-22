@@ -1,0 +1,457 @@
+983   execve("./controller", ["./controller"], 0xffffe6e72ca8 /* 5 vars */) = 0
+983   socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 9
+983   bind(9, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/0"}, 22) = 0
+983   listen(9, 100)                    = 0
+983   getsockname(9, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/0"}, [128 => 23]) = 0
+983   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+983   write(8, "\1\0\0\0\0\0\0\0", 8)   = 8
+986   execve("./controller", ["./controller", "--worker", "/tmp/mai678-XN0FyQ", "1", "983"], 0xffffd68ba028 /* 5 vars */) = 0
+983   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+983   write(10, "\1\0\0\0\0\0\0\0", 8)  = 8
+985   socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 11
+985   connect(11, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/1"}, 22) = -1 ENOENT (No such file or directory)
+986   socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 9
+986   bind(9, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/1"}, 22) = 0
+986   listen(9, 100)                    = 0
+986   getsockname(9, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/1"}, [128 => 23]) = 0
+986   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+986   write(8, "\1\0\0\0\0\0\0\0", 8)   = 8
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+985   socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 11
+985   connect(11, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/1"}, 22) = 0
+988   accept4(9, NULL, NULL, SOCK_CLOEXEC) = 10
+985   getsockopt(11, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+988   getsockname(10,  <unfinished ...>
+985   <... getsockopt resumed>[0], [4]) = 0
+988   <... getsockname resumed>{sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/1"}, [128 => 23]) = 0
+988   getpeername(10, {sa_family=AF_UNIX}, [128 => 2]) = 0
+985   getsockname(11,  <unfinished ...>
+988   getpeername(10,  <unfinished ...>
+985   <... getsockname resumed>{sa_family=AF_UNIX}, [128 => 2]) = 0
+988   <... getpeername resumed>{sa_family=AF_UNIX}, [128 => 2]) = 0
+985   getpeername(11,  <unfinished ...>
+988   getsockopt(10, SOL_SOCKET, SO_PEERCRED,  <unfinished ...>
+985   <... getpeername resumed>{sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/1"}, [128 => 23]) = 0
+988   <... getsockopt resumed>{pid=983, uid=0, gid=0}, [12]) = 0
+985   getsockopt(11, SOL_SOCKET, SO_PEERCRED, {pid=986, uid=0, gid=0}, [12]) = 0
+988   write(6, "\1\0\0\0\0\0\0\0", 8 <unfinished ...>
+985   write(6, "\1\0\0\0\0\0\0\0", 8 <unfinished ...>
+988   <... write resumed>)              = 8
+985   <... write resumed>)              = 8
+988   recvfrom(10, 0xffff7c0012e8, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+988   sendto(10, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0 <unfinished ...>
+985   recvfrom(11,  <unfinished ...>
+988   <... sendto resumed>)             = 10
+985   <... recvfrom resumed>"\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+985   recvfrom(11, 0xffff88001982, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+985   sendto(11, "\377\0\0\0\0\0\0\0\1\177\3", 11, 0, NULL, 0) = 11
+988   recvfrom(10, "\377\0\0\0\0\0\0\0\1\177\3", 12, 0, NULL, NULL) = 11
+988   recvfrom(10, 0xffff7c0012f3, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+988   sendto(10, "\3\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 54, 0, NULL, 0) = 54
+985   recvfrom(11, "\3\1", 2, 0, NULL, NULL) = 2
+985   recvfrom(11, "NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 52, 0, NULL, NULL) = 52
+985   recvfrom(11, 0xffff88003a88, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+985   sendto(11, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0) = 53
+988   recvfrom(10, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+985   sendto(11, "\4\32\5READY\vSocket-Type\0\0\0\4PUSH", 28, 0, NULL, 0 <unfinished ...>
+988   recvfrom(10, 0xffff7c003b68, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+985   <... sendto resumed>)             = 28
+988   sendto(10, "\4\32\5READY\vSocket-Type\0\0\0\4PULL", 28, 0, NULL, 0) = 28
+988   recvfrom(10, "\4\32\5READY\vSocket-Type\0\0\0\4PUSH", 8192, 0, NULL, NULL) = 28
+985   recvfrom(11,  <unfinished ...>
+988   write(8, "\1\0\0\0\0\0\0\0", 8 <unfinished ...>
+985   <... recvfrom resumed>"\4\32\5READY\vSocket-Type\0\0\0\4PULL", 8192, 0, NULL, NULL) = 28
+988   <... write resumed>)              = 8
+985   sendto(11, "\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 1078, 0, NULL, 0) = 1078
+988   recvfrom(10, "\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 8192, 0, NULL, NULL) = 1078
+988   write(8, "\1\0\0\0\0\0\0\0", 8)   = 8
+986   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+986   write(11, "\1\0\0\0\0\0\0\0", 8)  = 8
+988   socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 12
+988   connect(12, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/0"}, 22) = 0
+985   accept4(9, NULL, NULL, SOCK_CLOEXEC <unfinished ...>
+988   getsockopt(12, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+985   <... accept4 resumed>)            = 12
+988   <... getsockopt resumed>[0], [4]) = 0
+985   getsockname(12, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/0"}, [128 => 23]) = 0
+985   getpeername(12,  <unfinished ...>
+988   getsockname(12,  <unfinished ...>
+985   <... getpeername resumed>{sa_family=AF_UNIX}, [128 => 2]) = 0
+988   <... getsockname resumed>{sa_family=AF_UNIX}, [128 => 2]) = 0
+985   getpeername(12,  <unfinished ...>
+988   getpeername(12,  <unfinished ...>
+985   <... getpeername resumed>{sa_family=AF_UNIX}, [128 => 2]) = 0
+988   <... getpeername resumed>{sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/0"}, [128 => 23]) = 0
+985   getsockopt(12, SOL_SOCKET, SO_PEERCRED,  <unfinished ...>
+988   getsockopt(12, SOL_SOCKET, SO_PEERCRED,  <unfinished ...>
+985   <... getsockopt resumed>{pid=986, uid=0, gid=0}, [12]) = 0
+988   <... getsockopt resumed>{pid=983, uid=0, gid=0}, [12]) = 0
+985   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+988   recvfrom(12, 0xffff7c011da8, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+988   sendto(12, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+985   recvfrom(12, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+985   recvfrom(12, 0xffff88008e62, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+985   sendto(12, "\377\0\0\0\0\0\0\0\1\177\3", 11, 0, NULL, 0) = 11
+988   recvfrom(12, "\377\0\0\0\0\0\0\0\1\177\3", 12, 0, NULL, NULL) = 11
+988   recvfrom(12, 0xffff7c011db3, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+988   sendto(12, "\3\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 54, 0, NULL, 0) = 54
+985   recvfrom(12, "\3\1", 2, 0, NULL, NULL) = 2
+985   recvfrom(12, "NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 52, 0, NULL, NULL) = 52
+985   recvfrom(12, 0xffff8800b508, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+985   sendto(12, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0) = 53
+988   recvfrom(12, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+985   sendto(12, "\4\32\5READY\vSocket-Type\0\0\0\4PULL", 28, 0, NULL, 0 <unfinished ...>
+988   recvfrom(12,  <unfinished ...>
+985   <... sendto resumed>)             = 28
+988   <... recvfrom resumed>"\4\32\5READY\vSocket-Type\0\0\0\4PULL", 8192, 0, NULL, NULL) = 28
+988   sendto(12, "\4\32\5READY\vSocket-Type\0\0\0\4PUSH\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\0\0\0"..., 1106, 0, NULL, 0) = 1106
+985   recvfrom(12, "\4\32\5READY\vSocket-Type\0\0\0\4PUSH\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\0\0\0"..., 8192, 0, NULL, NULL) = 1106
+985   write(8, "\1\0\0\0\0\0\0\0", 8)   = 8
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   write(1, "Ok: 986\n", 8)          = 8
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+989   execve("./controller", ["./controller", "--worker", "/tmp/mai678-XN0FyQ", "2", "983"], 0xffffd68ba028 /* 5 vars */) = 0
+983   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+985   sendto(11, "\2\0\0\0\0\0\0\4-\1\0\0\0\0\0\0\0\2\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 1078, 0, NULL, 0) = 1078
+988   recvfrom(10, "\2\0\0\0\0\0\0\4-\1\0\0\0\0\0\0\0\2\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 8192, 0, NULL, NULL) = 1078
+988   write(8, "\1\0\0\0\0\0\0\0", 8)   = 8
+986   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+986   write(13, "\1\0\0\0\0\0\0\0", 8)  = 8
+988   socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 14
+988   connect(14, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/2"}, 22) = -1 ENOENT (No such file or directory)
+989   socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 9
+989   bind(9, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/2"}, 22) = 0
+989   listen(9, 100)                    = 0
+989   getsockname(9, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/2"}, [128 => 23]) = 0
+989   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+989   write(8, "\1\0\0\0\0\0\0\0", 8)   = 8
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+988   socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 14
+988   connect(14, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/2"}, 22) = 0
+991   accept4(9, NULL, NULL, SOCK_CLOEXEC) = 10
+988   getsockopt(14, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+991   getsockname(10,  <unfinished ...>
+988   <... getsockopt resumed>[0], [4]) = 0
+991   <... getsockname resumed>{sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/2"}, [128 => 23]) = 0
+991   getpeername(10, {sa_family=AF_UNIX}, [128 => 2]) = 0
+988   getsockname(14,  <unfinished ...>
+991   getpeername(10,  <unfinished ...>
+988   <... getsockname resumed>{sa_family=AF_UNIX}, [128 => 2]) = 0
+991   <... getpeername resumed>{sa_family=AF_UNIX}, [128 => 2]) = 0
+988   getpeername(14,  <unfinished ...>
+991   getsockopt(10, SOL_SOCKET, SO_PEERCRED,  <unfinished ...>
+988   <... getpeername resumed>{sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/2"}, [128 => 23]) = 0
+991   <... getsockopt resumed>{pid=986, uid=0, gid=0}, [12]) = 0
+988   getsockopt(14, SOL_SOCKET, SO_PEERCRED, {pid=989, uid=0, gid=0}, [12]) = 0
+988   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+991   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+988   recvfrom(14,  <unfinished ...>
+991   recvfrom(10,  <unfinished ...>
+988   <... recvfrom resumed>0xffff7c019888, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+991   <... recvfrom resumed>0xffff780012e8, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+988   sendto(14, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0 <unfinished ...>
+991   sendto(10, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0 <unfinished ...>
+988   <... sendto resumed>)             = 10
+991   <... sendto resumed>)             = 10
+988   recvfrom(14,  <unfinished ...>
+991   recvfrom(10,  <unfinished ...>
+988   <... recvfrom resumed>"\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+991   <... recvfrom resumed>"\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+988   recvfrom(14,  <unfinished ...>
+991   recvfrom(10,  <unfinished ...>
+988   <... recvfrom resumed>0xffff7c019892, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+991   <... recvfrom resumed>0xffff780012f2, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+988   sendto(14, "\3", 1, 0, NULL, 0 <unfinished ...>
+991   sendto(10, "\3", 1, 0, NULL, 0 <unfinished ...>
+988   <... sendto resumed>)             = 1
+991   <... sendto resumed>)             = 1
+988   recvfrom(14,  <unfinished ...>
+991   recvfrom(10,  <unfinished ...>
+988   <... recvfrom resumed>"\3", 2, 0, NULL, NULL) = 1
+991   <... recvfrom resumed>"\3", 2, 0, NULL, NULL) = 1
+988   recvfrom(14,  <unfinished ...>
+991   recvfrom(10,  <unfinished ...>
+988   <... recvfrom resumed>0xffff7c019893, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+991   <... recvfrom resumed>0xffff780012f3, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+988   sendto(14, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0 <unfinished ...>
+991   sendto(10, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0 <unfinished ...>
+988   <... sendto resumed>)             = 53
+991   <... sendto resumed>)             = 53
+988   recvfrom(14,  <unfinished ...>
+991   recvfrom(10,  <unfinished ...>
+988   <... recvfrom resumed>"\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+991   <... recvfrom resumed>"\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+988   recvfrom(14,  <unfinished ...>
+991   recvfrom(10,  <unfinished ...>
+988   <... recvfrom resumed>0xffff7c01bdf8, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+991   <... recvfrom resumed>0xffff78003b68, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+988   sendto(14, "\4\32\5READY\vSocket-Type\0\0\0\4PUSH", 28, 0, NULL, 0 <unfinished ...>
+991   sendto(10, "\4\32\5READY\vSocket-Type\0\0\0\4PULL", 28, 0, NULL, 0 <unfinished ...>
+988   <... sendto resumed>)             = 28
+991   <... sendto resumed>)             = 28
+988   recvfrom(14,  <unfinished ...>
+991   recvfrom(10,  <unfinished ...>
+988   <... recvfrom resumed>"\4\32\5READY\vSocket-Type\0\0\0\4PULL", 8192, 0, NULL, NULL) = 28
+991   <... recvfrom resumed>"\4\32\5READY\vSocket-Type\0\0\0\4PUSH", 8192, 0, NULL, NULL) = 28
+991   write(8, "\1\0\0\0\0\0\0\0", 8 <unfinished ...>
+988   sendto(14, "\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\2\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 1078, 0, NULL, 0 <unfinished ...>
+991   <... write resumed>)              = 8
+988   <... sendto resumed>)             = 1078
+991   recvfrom(10, "\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\2\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 8192, 0, NULL, NULL) = 1078
+989   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+989   write(11, "\1\0\0\0\0\0\0\0", 8)  = 8
+991   socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 12
+991   connect(12, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/1"}, 22) = 0
+988   accept4(9, NULL, NULL, SOCK_CLOEXEC <unfinished ...>
+991   getsockopt(12, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+988   <... accept4 resumed>)            = 15
+991   <... getsockopt resumed>[0], [4]) = 0
+988   getsockname(15, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/1"}, [128 => 23]) = 0
+991   getsockname(12,  <unfinished ...>
+988   getpeername(15,  <unfinished ...>
+991   <... getsockname resumed>{sa_family=AF_UNIX}, [128 => 2]) = 0
+988   <... getpeername resumed>{sa_family=AF_UNIX}, [128 => 2]) = 0
+991   getpeername(12, {sa_family=AF_UNIX, sun_path="/tmp/mai678-XN0FyQ/1"}, [128 => 23]) = 0
+991   getsockopt(12, SOL_SOCKET, SO_PEERCRED,  <unfinished ...>
+988   getpeername(15,  <unfinished ...>
+991   <... getsockopt resumed>{pid=986, uid=0, gid=0}, [12]) = 0
+988   <... getpeername resumed>{sa_family=AF_UNIX}, [128 => 2]) = 0
+988   getsockopt(15, SOL_SOCKET, SO_PEERCRED, {pid=989, uid=0, gid=0}, [12]) = 0
+991   recvfrom(12, 0xffff78011da8, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+988   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+991   sendto(12, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+988   recvfrom(15, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+988   recvfrom(15, 0xffff7c0211d2, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+988   sendto(15, "\377\0\0\0\0\0\0\0\1\177\3", 11, 0, NULL, 0) = 11
+991   recvfrom(12, "\377\0\0\0\0\0\0\0\1\177\3", 12, 0, NULL, NULL) = 11
+991   recvfrom(12, 0xffff78011db3, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+991   sendto(12, "\3\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 54, 0, NULL, 0) = 54
+988   recvfrom(15, "\3\1", 2, 0, NULL, NULL) = 2
+988   recvfrom(15, "NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 52, 0, NULL, NULL) = 52
+988   recvfrom(15, 0xffff7c023878, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+988   sendto(15, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0) = 53
+991   recvfrom(12, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+988   sendto(15, "\4\32\5READY\vSocket-Type\0\0\0\4PULL", 28, 0, NULL, 0 <unfinished ...>
+991   recvfrom(12,  <unfinished ...>
+988   <... sendto resumed>)             = 28
+991   <... recvfrom resumed>"\4\32\5READY\vSocket-Type\0\0\0\4PULL", 8192, 0, NULL, NULL) = 28
+991   sendto(12, "\4\32\5READY\vSocket-Type\0\0\0\4PUSH\2\0\0\0\0\0\0\4-\1\0\0\0\0\0\0\0\0\0\0"..., 1106, 0, NULL, 0) = 1106
+988   recvfrom(15, "\4\32\5READY\vSocket-Type\0\0\0\4PUSH\2\0\0\0\0\0\0\4-\1\0\0\0\0\0\0\0\0\0\0"..., 8192, 0, NULL, NULL) = 1106
+988   write(8, "\1\0\0\0\0\0\0\0", 8)   = 8
+986   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+988   sendto(12, "\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 1078, 0, NULL, 0) = 1078
+985   recvfrom(12, "\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 8192, 0, NULL, NULL) = 1078
+985   write(8, "\1\0\0\0\0\0\0\0", 8)   = 8
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   write(1, "Ok: 989\n", 8)          = 8
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+985   sendto(11, "\2\0\0\0\0\0\0\0040\1\0\0\0\0\0\0\0\2\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 2162, 0, NULL, 0 <unfinished ...>
+983   wait4(986,  <unfinished ...>
+985   <... sendto resumed>)             = 2162
+983   <... wait4 resumed>NULL, WNOHANG, NULL) = 0
+983   wait4(989,  <unfinished ...>
+988   recvfrom(10,  <unfinished ...>
+983   <... wait4 resumed>NULL, WNOHANG, NULL) = 0
+988   <... recvfrom resumed>"\2\0\0\0\0\0\0\0040\1\0\0\0\0\0\0\0\2\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 8192, 0, NULL, NULL) = 2162
+983   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+988   write(8, "\1\0\0\0\0\0\0\0", 8 <unfinished ...>
+983   write(1, "Ok\n", 3 <unfinished ...>
+988   <... write resumed>)              = 8
+983   <... write resumed>)              = 3
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+985   sendto(11, "\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 2156, 0, NULL, 0) = 2156
+988   recvfrom(10, "\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 8192, 0, NULL, NULL) = 2156
+986   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+988   sendto(14, "\2\0\0\0\0\0\0\0040\0\0\0\0\0\0\0\0\2\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 2162, 0, NULL, 0) = 2162
+991   recvfrom(10, "\2\0\0\0\0\0\0\0040\0\0\0\0\0\0\0\0\2\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 8192, 0, NULL, NULL) = 2162
+991   write(8, "\1\0\0\0\0\0\0\0", 8)   = 8
+986   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+989   write(6, "\1\0\0\0\0\0\0\0", 8 <unfinished ...>
+988   sendto(12, "\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 1078, 0, NULL, 0 <unfinished ...>
+989   <... write resumed>)              = 8
+988   <... sendto resumed>)             = 1078
+985   recvfrom(12, "\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 8192, 0, NULL, NULL) = 1078
+988   sendto(14, "\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\2\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 1078, 0, NULL, 0) = 1078
+991   sendto(12, "\2\0\0\0\0\0\0\0040\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 2162, 0, NULL, 0) = 2162
+985   write(8, "\1\0\0\0\0\0\0\0", 8)   = 8
+991   recvfrom(10, "\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\2\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 8192, 0, NULL, NULL) = 1078
+988   recvfrom(15,  <unfinished ...>
+991   write(8, "\1\0\0\0\0\0\0\0", 8 <unfinished ...>
+988   <... recvfrom resumed>"\2\0\0\0\0\0\0\0040\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 8192, 0, NULL, NULL) = 2162
+991   <... write resumed>)              = 8
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+988   write(8, "\1\0\0\0\0\0\0\0", 8 <unfinished ...>
+983   wait4(989,  <unfinished ...>
+988   <... write resumed>)              = 8
+983   <... wait4 resumed>NULL, WNOHANG, NULL) = 0
+989   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+986   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+991   sendto(12, "\2\0\0\0\0\0\0\4-\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 1078, 0, NULL, 0) = 1078
+988   sendto(12, "\2\0\0\0\0\0\0\0040\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 2162, 0, NULL, 0) = 2162
+985   recvfrom(12, "\2\0\0\0\0\0\0\0040\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 8192, 0, NULL, NULL) = 2162
+985   write(8, "\1\0\0\0\0\0\0\0", 8)   = 8
+988   recvfrom(15, "\2\0\0\0\0\0\0\4-\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 8192, 0, NULL, NULL) = 1078
+988   write(8, "\1\0\0\0\0\0\0\0", 8)   = 8
+983   write(1, "Ok:2\n", 5)             = 5
+983   write(1, "Ok:2: 42\n", 9)         = 9
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+986   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+988   sendto(12, "\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 1078, 0, NULL, 0) = 1078
+985   recvfrom(12, "\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 8192, 0, NULL, NULL) = 1078
+985   write(8, "\1\0\0\0\0\0\0\0", 8)   = 8
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+986   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+989   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+988   sendto(12, "\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 1078, 0, NULL, 0 <unfinished ...>
+991   sendto(12, "\2\0\0\0\0\0\0\4-\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 1078, 0, NULL, 0 <unfinished ...>
+988   <... sendto resumed>)             = 1078
+991   <... sendto resumed>)             = 1078
+985   recvfrom(12, "\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 8192, 0, NULL, NULL) = 1078
+985   write(8, "\1\0\0\0\0\0\0\0", 8 <unfinished ...>
+988   recvfrom(15,  <unfinished ...>
+985   <... write resumed>)              = 8
+988   <... recvfrom resumed>"\2\0\0\0\0\0\0\4-\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 8192, 0, NULL, NULL) = 1078
+988   write(8, "\1\0\0\0\0\0\0\0", 8)   = 8
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+986   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+988   sendto(12, "\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 1078, 0, NULL, 0) = 1078
+985   recvfrom(12, "\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 8192, 0, NULL, NULL) = 1078
+985   write(8, "\1\0\0\0\0\0\0\0", 8)   = 8
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+989   write(6, "\1\0\0\0\0\0\0\0", 8 <unfinished ...>
+986   write(6, "\1\0\0\0\0\0\0\0", 8 <unfinished ...>
+989   <... write resumed>)              = 8
+986   <... write resumed>)              = 8
+991   sendto(12, "\2\0\0\0\0\0\0\4-\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 1078, 0, NULL, 0) = 1078
+988   sendto(12, "\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 1078, 0, NULL, 0) = 1078
+985   recvfrom(12, "\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 8192, 0, NULL, NULL) = 1078
+988   recvfrom(15,  <unfinished ...>
+985   write(8, "\1\0\0\0\0\0\0\0", 8 <unfinished ...>
+988   <... recvfrom resumed>"\2\0\0\0\0\0\0\4-\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 8192, 0, NULL, NULL) = 1078
+985   <... write resumed>)              = 8
+988   write(8, "\1\0\0\0\0\0\0\0", 8)   = 8
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+986   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+988   sendto(12, "\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 1078, 0, NULL, 0) = 1078
+985   recvfrom(12, "\2\0\0\0\0\0\0\4-\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 8192, 0, NULL, NULL) = 1078
+985   write(8, "\1\0\0\0\0\0\0\0", 8)   = 8
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+989   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+991   sendto(12, "\2\0\0\0\0\0\0\4-\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 1078, 0, NULL, 0 <unfinished ...>
+983   wait4(986,  <unfinished ...>
+991   <... sendto resumed>)             = 1078
+983   <... wait4 resumed>NULL, WNOHANG, NULL) = 0
+988   recvfrom(15,  <unfinished ...>
+983   wait4(989,  <unfinished ...>
+988   <... recvfrom resumed>"\2\0\0\0\0\0\0\4-\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 8192, 0, NULL, NULL) = 1078
+983   <... wait4 resumed>NULL, WNOHANG, NULL) = 0
+986   write(6, "\1\0\0\0\0\0\0\0", 8 <unfinished ...>
+988   write(8, "\1\0\0\0\0\0\0\0", 8 <unfinished ...>
+986   <... write resumed>)              = 8
+988   <... write resumed>)              = 8
+983   wait4(986, NULL, WNOHANG, NULL)   = 0
+983   wait4(989, NULL, WNOHANG, NULL)   = 0
+983   kill(986, SIGKILL)                = 0
+983   wait4(986,  <unfinished ...>
+988   +++ killed by SIGKILL +++
+987   +++ killed by SIGKILL +++
+991   recvfrom(12, "", 8192, 0, NULL, NULL) = 0
+985   recvfrom(12,  <unfinished ...>
+986   +++ killed by SIGKILL +++
+983   <... wait4 resumed>NULL, 0, NULL) = 986
+985   <... recvfrom resumed>"", 8192, 0, NULL, NULL) = 0
+983   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=986, si_uid=0, si_status=SIGKILL, si_utime=0, si_stime=2 /* 0.02 s */} ---
+991   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+985   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+983   kill(989, SIGKILL)                = 0
+983   wait4(989,  <unfinished ...>
+991   +++ killed by SIGKILL +++
+990   +++ killed by SIGKILL +++
+985   recvfrom(11,  <unfinished ...>
+989   +++ killed by SIGKILL +++
+983   <... wait4 resumed>NULL, 0, NULL) = 989
+985   <... recvfrom resumed>"", 8192, 0, NULL, NULL) = 0
+983   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=989, si_uid=0, si_status=SIGKILL, si_utime=0, si_stime=1 /* 0.01 s */} ---
+983   write(4, "\1\0\0\0\0\0\0\0", 8)   = 8
+983   write(8, "\1\0\0\0\0\0\0\0", 8)   = 8
+983   write(10, "\1\0\0\0\0\0\0\0", 8)  = 8
+984   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+984   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+985   write(10, "\1\0\0\0\0\0\0\0", 8)  = 8
+984   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+985   write(8, "\1\0\0\0\0\0\0\0", 8)   = 8
+984   write(4, "\1\0\0\0\0\0\0\0", 8)   = 8
+984   write(3, "\1\0\0\0\0\0\0\0", 8)   = 8
+983   write(6, "\1\0\0\0\0\0\0\0", 8)   = 8
+984   +++ exited with 0 +++
+985   +++ exited with 0 +++
+983   +++ exited with 0 +++
